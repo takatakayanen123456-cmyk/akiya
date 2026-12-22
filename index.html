@@ -1,0 +1,3587 @@
+<!DOCTYPE html>
+<html lang="ja" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="theme-color" content="#1e3a8a">
+  <meta name="description" content="空き家 維持費 10年 シミュレーション・実家 相続 固定資産税 計算から売却・解体・賃貸の4シナリオ比較、空き家 管理 収支 管理表まで完結する無料オフラインツール。vacant property holding cost calculator.">
+  <title>空き家 維持費 10年 シミュレーション v2 | Vacant Property Holding Cost Calculator</title>
+  <!-- Google AdSense Code -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8713063737815422" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #2563eb;
+      --primary-bg: #eff6ff;
+      --secondary: #0f766e;
+      --accent: #d97706;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      min-height: 100vh;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", "Noto Sans JP", "Microsoft YaHei", "Malgun Gothic", sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      overflow-x: hidden;
+      direction: ltr;
+    }
+    body { padding-bottom: 32px; }
+
+    /* AdSense Slots (Responsive auto, no fixed min-height, no dummy borders) */
+    .ad-slot {
+      display: block;
+      width: 100%;
+      max-width: 1120px;
+      margin: 12px auto;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 12px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 260px;
+    }
+    .brand-badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .app-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      line-height: 1.3;
+    }
+    .header-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .lang-select, .currency-select {
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 16px; /* iPhone Safari auto-zoom prevention */
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-header {
+      background: rgba(255,255,255,0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.4);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s;
+    }
+    .btn-header:hover { background: rgba(255,255,255,0.28); }
+
+    /* Main Container */
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+      background: #e2e8f0;
+      padding: 5px;
+      border-radius: var(--radius);
+    }
+    .tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 6px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.15s;
+      text-align: center;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Grid */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-bg);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+
+    /* Preset Bar */
+    .preset-bar {
+      background: var(--primary-bg);
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .preset-left { flex: 1 1 320px; }
+    .preset-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .preset-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn-preset {
+      background: #ffffff;
+      color: var(--primary);
+      border: 1px solid #93c5fd;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-preset:hover { background: #dbeafe; }
+
+    /* Form Controls (16px minimum for iPhone Safari) */
+    .form-group { margin-bottom: 12px; }
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .form-label { font-size: 13px; font-weight: 700; color: var(--text); }
+    .help-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1px solid var(--primary-light);
+      background: var(--primary-bg);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .help-tip {
+      display: none;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      color: #78350f;
+      font-size: 12px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-top: 5px;
+    }
+    .help-tip.open { display: block; }
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .input-wrap:focus-within {
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+    .unit-prefix, .unit-suffix {
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .unit-suffix { border-right: none; border-left: 1px solid var(--border); }
+    input[type="text"], input[type="number"], input[type="date"], select.form-control, textarea {
+      width: 100%;
+      border: none;
+      padding: 9px 10px;
+      font-size: 16px; /* iPhone Safari auto-zoom prevention */
+      color: var(--text);
+      background: transparent;
+      outline: none;
+    }
+    input.standalone-input {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #ffffff;
+    }
+    input[type="range"].range-slider {
+      width: 100%;
+      margin-top: 8px;
+      accent-color: var(--primary-light);
+      cursor: pointer;
+      height: 6px;
+    }
+    .custom-expense-row {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    /* Quick Chip Buttons (Tax Multiplier & Log Tags) */
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .chip-btn {
+      background: #f1f5f9;
+      color: #1e293b;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip-btn:hover { background: #dbeafe; border-color: #60a5fa; color: #1e3a8a; }
+    .chip-btn.active { background: var(--primary-light); color: #ffffff; border-color: var(--primary-light); }
+
+    /* Accordion (details/summary) */
+    details.accordion {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+    details.accordion > summary {
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #eff6ff;
+      user-select: none;
+    }
+    details.accordion > summary::-webkit-details-marker { display: none; }
+    details.accordion > summary::after {
+      content: "▼";
+      font-size: 11px;
+      transition: transform 0.2s;
+    }
+    details.accordion[open] > summary::after { transform: rotate(180deg); }
+    .accordion-body { padding: 14px; border-top: 1px solid #dbeafe; background: #ffffff; }
+
+    /* Buttons */
+    .action-bar { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s, transform 0.05s;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn-primary { background: var(--primary-light); color: #ffffff; flex: 1 1 200px; }
+    .btn-secondary { background: var(--secondary); color: #ffffff; }
+    .btn-outline { background: #ffffff; color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--danger); color: #ffffff; }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+
+    /* Conclusion Summary Card (v2) */
+    .conclusion-card {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 2px solid #2563eb;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .conclusion-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .conclusion-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .conclusion-headline {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .conclusion-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .concl-pill {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .concl-pill-lbl { font-size: 11px; font-weight: 700; color: var(--muted); }
+    .concl-pill-val { font-size: 16px; font-weight: 800; margin-top: 2px; }
+
+    /* Summary KPI Boxes */
+    .kpi-card {
+      border-radius: 10px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .kpi-card.alert { background: var(--danger-bg); border-color: #fecaca; }
+    .kpi-card.best { background: var(--success-bg); border-color: #a7f3d0; }
+    .kpi-title { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .kpi-val { font-size: 20px; font-weight: 800; color: var(--text); word-break: break-all; }
+    .kpi-card.alert .kpi-val { color: var(--danger); }
+    .kpi-card.best .kpi-val { color: var(--success); }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    /* Scenario Comparison Cards */
+    .scenario-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #ffffff;
+      position: relative;
+    }
+    .scenario-box.winner { border: 2px solid var(--success); background: #f0fdf4; }
+    .winner-badge {
+      display: inline-block;
+      background: var(--success);
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .sc-name { font-size: 14px; font-weight: 800; color: var(--primary); margin-bottom: 6px; }
+    .sc-metric-label { font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .sc-metric-val { font-size: 17px; font-weight: 800; }
+    .sc-note {
+      font-size: 11px;
+      color: #92400e;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 6px;
+      padding: 6px 8px;
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+    .pos { color: var(--success); }
+    .neg { color: var(--danger); }
+
+    /* Budget Progress Bar (Tab 3) */
+    .budget-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .budget-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--success);
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .progress-fill.warn { background: var(--accent); }
+    .progress-fill.over { background: var(--danger); }
+
+    /* SVG Chart */
+    .chart-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 12px;
+    }
+    .legend-row { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; font-weight: 700; margin-bottom: 8px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 12px; height: 4px; border-radius: 2px; display: inline-block; }
+
+    /* Tables */
+    .table-scroll { width: 100%; overflow-x: auto; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+      white-space: nowrap;
+    }
+    table.data-table th { background: #f1f5f9; font-weight: 700; }
+    table.data-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* SEO Guide & FAQ Article */
+    .seo-article h2 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--primary-bg);
+    }
+    .seo-article h3 {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 14px 0 6px;
+    }
+    .seo-article p, .seo-article li {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.7;
+      margin-bottom: 6px;
+    }
+    .seo-article ul { padding-left: 20px; margin-bottom: 10px; }
+    .faq-item {
+      border-top: 1px solid #e2e8f0;
+      padding: 10px 0;
+    }
+    .faq-q { font-weight: 800; color: var(--primary); font-size: 13.5px; margin-bottom: 4px; }
+    .faq-a { font-size: 13px; color: #334155; line-height: 1.65; }
+
+    /* Disclaimer Box */
+    .disclaimer-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #ffffff;
+      border-radius: 14px;
+      max-width: 580px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .modal-title { font-size: 17px; font-weight: 800; color: var(--primary); margin-bottom: 10px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 120;
+      display: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      max-width: 90vw;
+      text-align: center;
+    }
+    .toast.show { display: block; }
+
+    /* Footer */
+    .app-footer {
+      max-width: 1120px;
+      margin: 20px auto 0;
+      padding: 16px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; }
+    .footer-links a, .footer-links button {
+      color: var(--primary);
+      text-decoration: underline;
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Print Mode (A4 Portrait Clean Proposal) */
+    .print-only-header { display: none; }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #ffffff !important; padding-bottom: 0 !important; font-size: 10.5px !important; }
+      .app-header, .nav-tabs, .preset-bar, #inputSection, .action-bar,
+      .ad-slot, .no-print, .app-footer, .modal-backdrop, .seo-article {
+        display: none !important;
+      }
+      .tab-panel { display: none !important; }
+      #tab-calc { display: block !important; }
+      .container { max-width: 100% !important; padding: 0 !important; }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #94a3b8 !important;
+        padding: 8px !important;
+        margin-bottom: 8px !important;
+        break-inside: avoid;
+      }
+      .print-only-header {
+        display: block !important;
+        border-bottom: 2px solid #1e3a8a;
+        padding-bottom: 6px;
+        margin-bottom: 10px;
+      }
+      .print-only-header h1 { font-size: 15px; color: #1e3a8a; }
+      .print-only-header p { font-size: 10.5px; color: #475569; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr) !important; gap: 6px !important; }
+      .kpi-val { font-size: 14px !important; }
+      .sc-metric-val { font-size: 12.5px !important; }
+      table.data-table { font-size: 9.5px !important; }
+      table.data-table th, table.data-table td { padding: 4px 6px !important; }
+      details.accordion { break-inside: avoid; }
+      .disclaimer-box { font-size: 9px !important; padding: 6px 8px !important; margin-top: 8px !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-area">
+        <span class="brand-badge" data-i18n="badge_free">完全無料・オフライン</span>
+        <h1 class="app-title" data-i18n="app_title">空き家 維持費 10年 シミュレーション v2｜売却・解体・賃貸比較</h1>
+      </div>
+      <div class="header-controls">
+        <select id="currencySelect" class="currency-select" aria-label="Currency">
+          <option value="¥">¥ (JPY / CNY)</option>
+          <option value="$">$ (USD)</option>
+          <option value="€">€ (EUR)</option>
+          <option value="£">£ (GBP)</option>
+          <option value="₩">₩ (KRW)</option>
+        </select>
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="auto">🌐 AUTO</option>
+          <option value="ja">日本語</option>
+          <option value="en">English</option>
+          <option value="zh">简体中文</option>
+          <option value="ko">한국어</option>
+          <option value="es">Español</option>
+          <option value="pt">Português</option>
+          <option value="fr">Français</option>
+          <option value="de">Deutsch</option>
+        </select>
+        <button type="button" id="btnShareHeader" class="btn-header">
+          <span>📤</span><span data-i18n="btn_share">知人に紹介</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- AdSense Top Slot -->
+  <div class="ad-slot" id="adSlotTop">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-8713063737815422"
+         data-ad-slot="6346072913"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
+  <main class="container">
+    <!-- Print Proposal Header -->
+    <div class="print-only-header">
+      <h1 id="printDocTitle" data-i18n="print_header_title">空き家・遊休資産 10年維持コスト＆活用・手放し比較レポート</h1>
+      <p id="printMetaInfo"></p>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="tab-calc" data-i18n="tab_calc">📊 10年試算・4比較</button>
+      <button type="button" class="tab-btn" data-tab="tab-portfolio" data-i18n="tab_portfolio">🏢 物件ポートフォリオ</button>
+      <button type="button" class="tab-btn" data-tab="tab-logs" data-i18n="tab_logs">📝 見回り・支出ログ</button>
+    </nav>
+
+    <!-- TAB 1: Calculator & Comparison -->
+    <section id="tab-calc" class="tab-panel active">
+
+      <!-- One-Tap Sample Data Presets + Reset -->
+      <div class="preset-bar">
+        <div class="preset-left">
+          <span class="preset-label" data-i18n="preset_heading">⚡ サンプル値を試す（ワンタップ自動入力）：</span>
+          <div class="preset-btns">
+            <button type="button" class="btn-preset" id="presetJpHouse" data-i18n="preset_jp_house">① 日本の実家・木造戸建て例</button>
+            <button type="button" class="btn-preset" id="presetWarehouse" data-i18n="preset_warehouse">② 空き店舗・倉庫例</button>
+            <button type="button" class="btn-preset" id="presetWesternHouse" data-i18n="preset_western_house">③ 欧米戸建て例 ($)</button>
+          </div>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" id="btnResetInputs" data-i18n="btn_reset">↺ 条件をリセット</button>
+      </div>
+
+      <!-- Input Section (Hidden on Print) -->
+      <div id="inputSection">
+        <!-- 1. Basic Property Info -->
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="sec_basic">1. 物件基本情報・現在の資産価値</span>
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="propName" data-i18n="lbl_prop_name">物件名・メモ</label>
+                <button type="button" class="help-btn" data-tip="tip_prop_name">?</button>
+              </div>
+              <input type="text" id="propName" class="standalone-input" value="実家（木造戸建て）">
+              <div id="tip_prop_name" class="help-tip" data-i18n="tip_prop_name">比較一覧や印刷レポートに表示される識別名です。自由に入力してください。</div>
+            </div>
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="currentValue" data-i18n="lbl_current_val">現在の想定売却価格</label>
+                <button type="button" class="help-btn" data-tip="tip_current_val">?</button>
+              </div>
+              <div class="input-wrap">
+                <span class="unit-prefix cur-sym">¥</span>
+                <input type="number" id="currentValue" value="8000000" min="0" step="10000">
+              </div>
+              <input type="range" id="rangeCurrentValue" class="range-slider" min="0" max="50000000" step="100000" value="8000000" aria-label="Current value slider">
+              <div id="tip_current_val" class="help-tip" data-i18n="tip_current_val">不動産会社の簡易査定額や近隣相場など、現時点で売却した場合の目安額を入力してください。</div>
+            </div>
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="value10Y" data-i18n="lbl_value_10y">10年後の想定売却価格</label>
+                <button type="button" class="help-btn" data-tip="tip_value_10y">?</button>
+              </div>
+              <div class="input-wrap">
+                <span class="unit-prefix cur-sym">¥</span>
+                <input type="number" id="value10Y" value="4500000" min="0" step="10000">
+              </div>
+              <div id="tip_value_10y" class="help-tip" data-i18n="tip_value_10y">老朽化や人口減少による10年後の想定売却価格（土地値のみ等）を入力してください。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Annual Maintenance Costs -->
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="sec_annual_cost">2. 年間維持コスト（放置・保有で毎年かかる費用）</span>
+          </div>
+          <div class="grid-2">
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="taxAnnual" data-i18n="lbl_tax">固定資産税・都市計画税（年額）</label>
+                <button type="button" class="help-btn" data-tip="tip_tax">?</button>
+              </div>
+              <div class="input-wrap">
+                <span class="unit-prefix cur-sym">¥</span>
+                <input type="number" id="taxAnnual" value="120000" min="0" step="1000">
+              </div>
+              <div id="tip_tax" class="help-tip" data-i18n="tip_tax">毎年届く固定資産税の納税通知書に記載された年税額を参照して入力してください。</div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="insAnnual" data-i18n="lbl_ins">空き家保険・火災保険料（年額）</label>
+                <button type="button" class="help-btn" data-tip="tip_ins">?</button>
+              </div>
+              <div class="input-wrap">
+                <span class="unit-prefix cur-sym">¥</span>
+                <input type="number" id="insAnnual" value="45000" min="0" step="1000">
+              </div>
+              <div id="tip_ins" class="help-tip" data-i18n="tip_ins">火災保険・地震保険・施設賠償責任保険などの年換算保険料（保険証券を参照）を入力してください。</div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="mgmtAnnual" data-i18n="lbl_mgmt">見回り・草刈り・除雪・管理費（年額）</label>
+                <button type="button" class="help-btn" data-tip="tip_mgmt">?</button>
+              </div>
+              <div class="input-wrap">
+                <span class="unit-prefix cur-sym">¥</span>
+                <input type="number" id="mgmtAnnual" value="150000" min="0" step="1000">
+              </div>
+              <div id="tip_mgmt" class="help-tip" data-i18n="tip_mgmt">空き家管理代行サービス、草刈り・除雪業者への委託費、交通費、共益費・HOA費等の年額です。</div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="repairAnnual" data-i18n="lbl_repair">修繕積立・水道光熱基本料（年額）</label>
+                <button type="button" class="help-btn" data-tip="tip_repair">?</button>
+              </div>
+              <div class="input-wrap">
+                <span class="unit-prefix cur-sym">¥</span>
+                <input type="number" id="repairAnnual" value="80000" min="0" step="1000">
+              </div>
+              <div id="tip_repair" class="help-tip" data-i18n="tip_repair">雨漏り・外壁・給湯器等の突発修繕の年平均積立目安、および水道・電気の基本料金の合計です。</div>
+            </div>
+          </div>
+
+          <!-- 3 Custom Expense Slots -->
+          <div class="form-group" style="margin-top:8px;">
+            <div class="label-row">
+              <span class="form-label" data-i18n="lbl_custom_expenses">任意経費（カスタム項目 3枠・年額）</span>
+              <button type="button" class="help-btn" data-tip="tip_custom">?</button>
+            </div>
+            <div id="tip_custom" class="help-tip" data-i18n="tip_custom">借地料、町内会費、警備システム料、浄化槽点検費など独自の年間費用を最大3項目まで自由に追加できます。</div>
+
+            <div class="custom-expense-row">
+              <input type="text" id="custName1" class="standalone-input" data-i18n-placeholder="ph_cust_name" placeholder="項目名1（例：町内会費・警備）" value="自治会費・セキュリティ">
+              <div class="input-wrap">
+                <span class="unit-prefix cur-sym">¥</span>
+                <input type="number" id="custVal1" value="24000" min="0" step="1000">
+              </div>
+            </div>
+            <div class="custom-expense-row">
+              <input type="text" id="custName2" class="standalone-input" data-i18n-placeholder="ph_cust_name" placeholder="項目名2（任意）" value="">
+              <div class="input-wrap">
+                <span class="unit-prefix cur-sym">¥</span>
+                <input type="number" id="custVal2" value="0" min="0" step="1000">
+              </div>
+            </div>
+            <div class="custom-expense-row">
+              <input type="text" id="custName3" class="standalone-input" data-i18n-placeholder="ph_cust_name" placeholder="項目名3（任意）" value="">
+              <div class="input-wrap">
+                <span class="unit-prefix cur-sym">¥</span>
+                <input type="number" id="custVal3" value="0" min="0" step="1000">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Exit & Utilization Parameters (Scenarios 2, 3, 4) + v2 Real-World Accordion -->
+        <div class="card">
+          <div class="card-title">
+            <span data-i18n="sec_exit_params">3. 手放し・解体・賃貸活用の条件設定（シナリオ②〜④）</span>
+          </div>
+          <div class="grid-3">
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="sellFeeRate" data-i18n="lbl_sell_fee">売却諸費用率（仲介手数料・登記等）</label>
+                <button type="button" class="help-btn" data-tip="tip_sell_fee">?</button>
+              </div>
+              <div class="input-wrap">
+                <input type="number" id="sellFeeRate" value="4" min="0" max="50" step="0.5">
+                <span class="unit-suffix">%</span>
+              </div>
+              <div id="tip_sell_fee" class="help-tip" data-i18n="tip_sell_fee">仲介手数料や印紙代・測量費・登記費用などの売却時諸経費の目安割合（%）を入力してください。</div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="demoCost" data-i18n="lbl_demo_cost">③ 解体・更地化工事費</label>
+                <button type="button" class="help-btn" data-tip="tip_demo_cost">?</button>
+              </div>
+              <div class="input-wrap">
+                <span class="unit-prefix cur-sym">¥</span>
+                <input type="number" id="demoCost" value="1800000" min="0" step="50000">
+              </div>
+              <input type="range" id="rangeDemoCost" class="range-slider" min="0" max="10000000" step="50000" value="1800000" aria-label="Demolition cost slider">
+              <div id="tip_demo_cost" class="help-tip" data-i18n="tip_demo_cost">建物の解体撤去および整地にかかる見積額を入力してください。</div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="landSellPrice" data-i18n="lbl_land_price">③ 更地化後の想定売却価格</label>
+                <button type="button" class="help-btn" data-tip="tip_land_price">?</button>
+              </div>
+              <div class="input-wrap">
+                <span class="unit-prefix cur-sym">¥</span>
+                <input type="number" id="landSellPrice" value="7500000" min="0" step="50000">
+              </div>
+              <div id="tip_land_price" class="help-tip" data-i18n="tip_land_price">解体して更地にした状態で売却する場合の想定価格を入力してください。</div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="renoCost" data-i18n="lbl_reno_cost">④ 賃貸用 初期改修リフォーム費</label>
+                <button type="button" class="help-btn" data-tip="tip_reno_cost">?</button>
+              </div>
+              <div class="input-wrap">
+                <span class="unit-prefix cur-sym">¥</span>
+                <input type="number" id="renoCost" value="2500000" min="0" step="50000">
+              </div>
+              <div id="tip_reno_cost" class="help-tip" data-i18n="tip_reno_cost">賃貸として貸し出すために必要な水回り・内装・設備の初期改修費用を入力してください。</div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="monthlyRent" data-i18n="lbl_monthly_rent">④ 想定月額賃料</label>
+                <button type="button" class="help-btn" data-tip="tip_monthly_rent">?</button>
+              </div>
+              <div class="input-wrap">
+                <span class="unit-prefix cur-sym">¥</span>
+                <input type="number" id="monthlyRent" value="75000" min="0" step="1000">
+              </div>
+              <input type="range" id="rangeMonthlyRent" class="range-slider" min="0" max="500000" step="5000" value="75000" aria-label="Monthly rent slider">
+              <div id="tip_monthly_rent" class="help-tip" data-i18n="tip_monthly_rent">近隣の類似賃貸物件の募集家賃を参考に、想定する月額賃料を入力してください。</div>
+            </div>
+
+            <div class="form-group">
+              <div class="label-row">
+                <label class="form-label" for="occupancyRate" data-i18n="lbl_occupancy">④ 想定稼働率（空室加味）</label>
+                <button type="button" class="help-btn" data-tip="tip_occupancy">?</button>
+              </div>
+              <div class="input-wrap">
+                <input type="number" id="occupancyRate" value="85" min="0" max="100" step="1">
+                <span class="unit-suffix">%</span>
+              </div>
+              <input type="range" id="rangeOccupancyRate" class="range-slider" min="0" max="100" step="1" value="85" aria-label="Occupancy rate slider">
+              <div id="tip_occupancy" class="help-tip" data-i18n="tip_occupancy">空室期間や管理委託手数料を織り込んだ実質稼働率（例：85%）を入力してください。</div>
+            </div>
+          </div>
+
+          <!-- v2 Real-World Risk Accordion -->
+          <details class="accordion" id="riskAccordion">
+            <summary data-i18n="acc_risk_title">⚙️ 放置リスク・機会損失・インフレ上昇率のリアル試算（任意オプション）</summary>
+            <div class="accordion-body">
+              <div class="grid-2">
+                <div class="form-group">
+                  <div class="label-row">
+                    <label class="form-label" for="inflationRate" data-i18n="lbl_inflation">年間維持費の想定インフレ上昇率（%/年）</label>
+                  </div>
+                  <div class="input-wrap">
+                    <input type="number" id="inflationRate" value="0" min="0" max="20" step="0.1">
+                    <span class="unit-suffix">%</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="label-row">
+                    <label class="form-label" for="oppYieldRate" data-i18n="lbl_opp_yield">今すぐ売却手残りの想定運用利回り（機会損失 %/年）</label>
+                  </div>
+                  <div class="input-wrap">
+                    <input type="number" id="oppYieldRate" value="0" min="0" max="20" step="0.1">
+                    <span class="unit-suffix">%</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="label-row">
+                    <label class="form-label" for="assetChangeRate" data-i18n="lbl_asset_change">不動産価値の年率変動（下落はマイナス %/年）</label>
+                  </div>
+                  <div class="input-wrap">
+                    <input type="number" id="assetChangeRate" value="0" min="-20" max="20" step="0.5">
+                    <span class="unit-suffix">%</span>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <div class="label-row">
+                    <label class="form-label" for="taxMultiplier" data-i18n="lbl_tax_mult">税優遇解除・ペナルティ倍率（固定資産税）</label>
+                  </div>
+                  <div class="input-wrap">
+                    <input type="number" id="taxMultiplier" value="1" min="0.5" max="10" step="0.1">
+                    <span class="unit-suffix" data-i18n="unit_times">倍</span>
+                  </div>
+                  <div class="chip-row">
+                    <button type="button" class="chip-btn active" data-tax-mult="1" data-i18n="btn_tax_1x">通常 (1.0倍)</button>
+                    <button type="button" class="chip-btn" data-tax-mult="3" data-i18n="btn_tax_3x">特例解除・一般 (3倍)</button>
+                    <button type="button" class="chip-btn" data-tax-mult="6" data-i18n="btn_tax_6x">特例解除・小規模 (6倍)</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <div class="action-bar">
+            <button type="button" id="btnRecalc" class="btn btn-primary">
+              <span>🔄</span><span data-i18n="btn_calculate">試算結果を更新する</span>
+            </button>
+            <button type="button" id="btnSavePortfolio" class="btn btn-secondary">
+              <span>💾</span><span data-i18n="btn_save_prop">ポートフォリオに保存</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Section (Included in Print) -->
+      <div class="card" id="resultSection">
+        <div class="card-title">
+          <span data-i18n="sec_results">4. 放置累積コスト ＆ 4シナリオ10年比較結果</span>
+          <span id="bestScenarioBadge" class="winner-badge"></span>
+        </div>
+
+        <!-- v2 Conclusion Summary Card -->
+        <div class="conclusion-card" id="conclusionCard">
+          <div class="conclusion-top">
+            <span class="conclusion-label" data-i18n="concl_label">💡 意思決定サマリー（親族・共有者会議用）</span>
+            <button type="button" id="btnShareConclusion" class="btn btn-outline btn-sm no-print">
+              <span>📤</span><span data-i18n="btn_share_result">結果をシェア</span>
+            </button>
+          </div>
+          <div class="conclusion-headline" id="conclHeadline">-</div>
+          <div class="conclusion-metrics">
+            <div class="concl-pill">
+              <div class="concl-pill-lbl" id="conclFlowLabel" data-i18n="concl_burn_lbl">維持コスト流出ペース</div>
+              <div class="concl-pill-val" id="conclFlowVal">-</div>
+            </div>
+            <div class="concl-pill">
+              <div class="concl-pill-lbl" data-i18n="concl_hold10_lbl">10年放置（①現状維持）の結果</div>
+              <div class="concl-pill-val" id="conclHold10Val">-</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cumulative Holding Outflow (1Y / 5Y / 10Y) -->
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="kpi-card">
+            <div class="kpi-title" data-i18n="kpi_1y_cost">初年度の維持コスト（年間支出）</div>
+            <div class="kpi-val" id="resCost1Y">-</div>
+            <div class="kpi-sub" id="resMonthlyBurn">-</div>
+          </div>
+          <div class="kpi-card alert">
+            <div class="kpi-title" data-i18n="kpi_5y_cost">5年放置の累積キャッシュ流出</div>
+            <div class="kpi-val" id="resCost5Y">-</div>
+            <div class="kpi-sub" data-i18n="kpi_5y_sub">資産価値を生まない純支出</div>
+          </div>
+          <div class="kpi-card alert">
+            <div class="kpi-title" data-i18n="kpi_10y_cost">10年放置の累積キャッシュ流出</div>
+            <div class="kpi-val" id="resCost10Y">-</div>
+            <div class="kpi-sub" data-i18n="kpi_10y_sub">※①現状維持の累積維持支出</div>
+          </div>
+        </div>
+
+        <!-- 4 Scenarios Comparison Grid -->
+        <div class="grid-4" id="scenarioGrid">
+          <!-- Scenario 1 -->
+          <div class="scenario-box" id="cardSc1">
+            <div class="sc-name" data-i18n="sc1_title">① 現状維持（10年後に売却）</div>
+            <div class="sc-metric-label" data-i18n="sc1_cash_lbl">10年間の累積維持支出（キャッシュ流出）</div>
+            <div class="sc-metric-val neg" id="sc1Outflow">-</div>
+            <div class="sc-metric-label" data-i18n="sc1_net_lbl">10年後純資産ベース（10年後売却手取 − 累積支出）</div>
+            <div class="sc-metric-val" id="sc1Net">-</div>
+          </div>
+
+          <!-- Scenario 2 -->
+          <div class="scenario-box" id="cardSc2">
+            <div class="sc-name" data-i18n="sc2_title">② 今すぐ売却（即手放し）</div>
+            <div class="sc-metric-label" data-i18n="sc2_net_lbl">売却手残り確定額（運用益含む）</div>
+            <div class="sc-metric-val" id="sc2Net">-</div>
+            <div class="sc-metric-label" data-i18n="sc2_diff_lbl">①現状維持との10年後差額</div>
+            <div class="sc-metric-val" id="sc2Diff">-</div>
+          </div>
+
+          <!-- Scenario 3 -->
+          <div class="scenario-box" id="cardSc3">
+            <div class="sc-name" data-i18n="sc3_title">③ 解体・更地化して売却</div>
+            <div class="sc-metric-label" data-i18n="sc3_net_lbl">更地売却手残り額（解体費・諸費用控除後）</div>
+            <div class="sc-metric-val" id="sc3Net">-</div>
+            <div class="sc-metric-label" data-i18n="sc3_diff_lbl">①現状維持との10年後差額</div>
+            <div class="sc-metric-val" id="sc3Diff">-</div>
+            <div class="sc-note" data-i18n="sc3_tax_note">※建物を解体すると住宅用地特例が外れ、更地保有中の固定資産税が上がる場合があります。</div>
+          </div>
+
+          <!-- Scenario 4 -->
+          <div class="scenario-box" id="cardSc4">
+            <div class="sc-name" data-i18n="sc4_title">④ 改修して賃貸活用（10年保有後売却）</div>
+            <div class="sc-metric-label" data-i18n="sc4_net_lbl">10年後最終手残り（家賃純益＋10年後売却−改修費）</div>
+            <div class="sc-metric-val" id="sc4Net">-</div>
+            <div class="sc-metric-label" data-i18n="sc4_be_lbl">初期改修費の回収目安（損益分岐年数）</div>
+            <div class="sc-metric-val" id="sc4Payback">-</div>
+          </div>
+        </div>
+
+        <!-- Pure Inline SVG 10-Year Trajectory Chart -->
+        <div class="chart-wrapper">
+          <div class="legend-row">
+            <span class="legend-item"><i class="legend-dot" style="background:#dc2626;"></i><span data-i18n="leg_sc1">① 現状維持（累積収支）</span></span>
+            <span class="legend-item"><i class="legend-dot" style="background:#2563eb;"></i><span data-i18n="leg_sc2">② 今すぐ売却</span></span>
+            <span class="legend-item"><i class="legend-dot" style="background:#d97706;"></i><span data-i18n="leg_sc3">③ 解体・更地売却</span></span>
+            <span class="legend-item"><i class="legend-dot" style="background:#059669;"></i><span data-i18n="leg_sc4">④ 改修・賃貸活用</span></span>
+          </div>
+          <svg id="trajectorySvg" viewBox="0 0 720 260" width="100%" height="auto" role="img" aria-label="10-Year Cashflow Chart"></svg>
+        </div>
+
+        <!-- v2 Collapsible Year-by-Year Cashflow Table (0-10Y) -->
+        <details class="accordion" id="yearlyTableAccordion">
+          <summary data-i18n="acc_yearly_title">📅 0年〜10年 年度別キャッシュフロー詳細表（4シナリオ横並び）</summary>
+          <div class="accordion-body">
+            <div class="action-bar no-print" style="margin-top:0; margin-bottom:10px;">
+              <button type="button" id="btnExportYearlyCsv" class="btn btn-outline btn-sm">
+                <span>📥</span><span data-i18n="btn_export_yearly_csv">年度別明細CSV出力</span>
+              </button>
+            </div>
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="th_year">経過年</th>
+                    <th data-i18n="leg_sc1">① 現状維持</th>
+                    <th data-i18n="leg_sc2">② 今すぐ売却</th>
+                    <th data-i18n="leg_sc3">③ 解体・更地売却</th>
+                    <th data-i18n="leg_sc4">④ 改修・賃貸活用</th>
+                  </tr>
+                </thead>
+                <tbody id="yearlyTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- Practical Output Buttons + Share (Hidden on Print) -->
+        <div class="action-bar no-print">
+          <button type="button" id="btnCopySummary" class="btn btn-outline">
+            <span>📋</span><span data-i18n="btn_copy_summary">親族・社内共有用テキストをコピー</span>
+          </button>
+          <button type="button" id="btnPrintReport" class="btn btn-outline">
+            <span>🖨️</span><span data-i18n="btn_print">A4提案書 印刷 / PDF保存</span>
+          </button>
+          <button type="button" id="btnExportCsv" class="btn btn-outline">
+            <span>📥</span><span data-i18n="btn_export_csv">CSVダウンロード</span>
+          </button>
+          <button type="button" id="btnShareResult" class="btn btn-outline">
+            <span>📤</span><span data-i18n="btn_share">知人に紹介</span>
+          </button>
+        </div>
+
+        <!-- Mandatory Result Disclaimer (Visible on Screen & Print) -->
+        <div class="disclaimer-box">
+          <strong data-i18n="disc_title">【免責事項 / Disclaimer】</strong>
+          <span data-i18n="disc_body">本アプリの試算結果（インフレ上昇率・運用利回り・不動産価値変動・税額倍率の仮定値を含む）は、入力された数値に基づく概算シミュレーションであり、税務・法務・不動産鑑定評価・将来の売却価格・賃料収入・運用成果を保証するものではありません。実際の売却・解体・賃貸・相続等の判断にあたっては、必ず税理士・弁護士・宅地建物取引士等の専門家へご相談ください。</span>
+        </div>
+      </div>
+
+      <!-- AdSense Middle Slot -->
+      <div class="ad-slot" id="adSlotMiddle">
+        <ins class="adsbygoogle"
+             style="display:block"
+             data-ad-client="ca-pub-8713063737815422"
+             data-ad-slot="8178029333"
+             data-ad-format="auto"
+             data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      </div>
+    </section>
+
+    <!-- TAB 2: Multi-Property Portfolio Dashboard -->
+    <section id="tab-portfolio" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="port_title">🏢 保有・検討物件ポートフォリオ一覧（複数物件比較）</span>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="btnExportPortfolioCsv" class="btn btn-outline btn-sm" data-i18n="btn_export_csv">CSVダウンロード</button>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom:14px;">
+          <div class="kpi-card">
+            <div class="kpi-title" data-i18n="port_count_lbl">登録物件数</div>
+            <div class="kpi-val" id="portTotalCount">0</div>
+          </div>
+          <div class="kpi-card alert">
+            <div class="kpi-title" data-i18n="port_annual_lbl">全物件 年間維持費合計</div>
+            <div class="kpi-val" id="portTotalAnnual">-</div>
+          </div>
+          <div class="kpi-card alert">
+            <div class="kpi-title" data-i18n="port_10y_lbl">全物件 10年累積コスト合計</div>
+            <div class="kpi-val" id="portTotal10Y">-</div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_prop_name">物件名</th>
+                <th data-i18n="th_annual_cost">年間維持費</th>
+                <th data-i18n="th_10y_outflow">10年累積支出</th>
+                <th data-i18n="th_best_exit">最有力プラン</th>
+                <th data-i18n="th_best_net">10年後手残り目安</th>
+                <th data-i18n="th_actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="portfolioTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Inspection & Expense Log -->
+    <section id="tab-logs" class="tab-panel">
+      <div class="card">
+        <div class="card-title">
+          <span data-i18n="log_title">📝 物件別 見回り・支出履歴ログ（空き家管理・収支管理表）</span>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" id="btnExportLogsCsv" class="btn btn-outline btn-sm" data-i18n="btn_export_csv">CSVダウンロード</button>
+            <button type="button" id="btnExportJson" class="btn btn-outline btn-sm" data-i18n="btn_backup_json">💾 JSONバックアップ</button>
+            <label for="importJsonInput" class="btn btn-outline btn-sm" style="cursor:pointer;" data-i18n="btn_restore_json">📂 JSON復元</label>
+            <input type="file" id="importJsonInput" accept=".json,application/json" style="display:none;">
+          </div>
+        </div>
+
+        <!-- v2 Annual Budget Progress Bar -->
+        <div class="budget-box">
+          <div class="budget-top">
+            <span data-i18n="budget_title">今年の記録済み実支出 / 年間維持費予算（タブ1連動）</span>
+            <span id="budgetSummaryText">-</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="budgetProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="grid-4">
+          <div class="form-group">
+            <label class="form-label" for="logPropInput" data-i18n="lbl_log_prop">対象物件</label>
+            <input type="text" id="logPropInput" class="standalone-input" value="実家（木造戸建て）">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="logDate" data-i18n="lbl_log_date">実施日</label>
+            <input type="date" id="logDate" class="standalone-input">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="logCategory" data-i18n="lbl_log_cat">区分・作業内容</label>
+            <input type="text" id="logCategory" class="standalone-input" data-i18n-placeholder="ph_log_cat" placeholder="例：草刈り・通風換気・固定資産税納付">
+            <div class="chip-row">
+              <button type="button" class="chip-btn" data-log-tag="tag_water" data-i18n="tag_water">通水・換気</button>
+              <button type="button" class="chip-btn" data-log-tag="tag_mow" data-i18n="tag_mow">草刈り・剪定</button>
+              <button type="button" class="chip-btn" data-log-tag="tag_mail" data-i18n="tag_mail">郵便物回収</button>
+              <button type="button" class="chip-btn" data-log-tag="tag_repair" data-i18n="tag_repair">修繕・雨漏り確認</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="logAmount" data-i18n="lbl_log_amt">支出額（0円可）</label>
+            <div class="input-wrap">
+              <span class="unit-prefix cur-sym">¥</span>
+              <input type="number" id="logAmount" value="0" min="0" step="100">
+            </div>
+          </div>
+        </div>
+        <button type="button" id="btnAddLog" class="btn btn-primary" style="margin-bottom:14px;">
+          <span>➕</span><span data-i18n="btn_add_log">見回り・支出ログを記録する</span>
+        </button>
+
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="th_date">日付</th>
+                <th data-i18n="th_prop_name">物件名</th>
+                <th data-i18n="th_log_cat">区分・内容</th>
+                <th data-i18n="th_log_amt">支出額</th>
+                <th data-i18n="th_actions">操作</th>
+              </tr>
+            </thead>
+            <tbody id="logsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEO Guide & Collapsible FAQ Section (Required for AdSense Approval) -->
+    <section class="card seo-article" aria-label="Guide and FAQ">
+      <details class="accordion" style="margin-top:0;">
+        <summary data-i18n="faq_section_title">📖 使い方・計算ロジック解説・よくある質問（FAQ）</summary>
+        <div class="accordion-body">
+          <h2 data-i18n="seo_h2">空き家 維持費 10年 シミュレーションの活用ポイント</h2>
+          <p data-i18n="seo_p1">実家 相続 固定資産税 計算や空き家 放置 リスク 費用を把握せずに所有を続けると、10年間で数百万円単位の維持費が流出することがあります。本ツール（vacant property holding cost calculator）は、現在の売却・解体・賃貸の4シナリオを横並びで比較し、親族や共有者との意思決定をスムーズにするために設計されています。</p>
+          <div class="faq-item">
+            <div class="faq-q" data-i18n="faq_q1">Q1. 空き家 売却 解体 賃貸 比較はどのように計算されますか？</div>
+            <div class="faq-a" data-i18n="faq_a1">①現状維持は「10年後の想定売却手残り−10年分の累積維持費」、②今すぐ売却は「売却手残り（任意の運用利回りによる複利計算対応）」、③解体・更地売却は「更地売却手残り−解体費」、④賃貸活用は「（実質家賃収入−維持費）×10年＋10年後売却手残り−初期改修費」で概算します。</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" data-i18n="faq_q2">Q2. 建物を解体して更地にすると固定資産税はどうなりますか？</div>
+            <div class="faq-a" data-i18n="faq_a2">※建物を解体すると住宅用地特例が外れ、更地保有中の固定資産税が上がる場合があります。本ツールの「税優遇解除・ペナルティ倍率」ボタン（1倍・3倍・6倍）で影響額の目安を簡単に確認できます。</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" data-i18n="faq_q3">Q3. 入力したデータや空き家 管理 収支 管理表のログは安全ですか？</div>
+            <div class="faq-a" data-i18n="faq_a3">すべての数値・ポートフォリオ・見回りログはお使いの端末のブラウザ内（LocalStorage）にのみ保存され、外部サーバーへ送信されることは一切ありません。機種変更時はタブ3の「JSONバックアップ」をご利用ください。</div>
+          </div>
+        </div>
+      </details>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-links">
+        <a href="./privacy.html" data-i18n="link_privacy">プライバシーポリシー (Privacy Policy)</a>
+        <button type="button" id="btnOpenTerms" data-i18n="link_terms">利用規約・免責事項 (Terms &amp; Disclaimer)</button>
+      </div>
+      <p data-i18n="footer_note">※本アプリは完全無料・サーバー通信なしのオフライン対応ツールです。入力データはすべてお使いの端末（ブラウザ）内にのみ保存されます。</p>
+    </footer>
+  </main>
+<!-- Toast Notification -->
+  <div id="toastMsg" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Terms of Use & Disclaimer Modal (Opened manually from footer) -->
+  <div id="termsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+    <div class="modal-box">
+      <h2 id="termsModalTitle" class="modal-title" data-i18n="terms_title">利用規約・法的免責事項 (Terms &amp; Disclaimer)</h2>
+      <div style="font-size:13px; color:#334155; line-height:1.65;">
+        <p style="margin-bottom:8px;" data-i18n="terms_p1">1. 本アプリは、不動産・空き家の維持管理コストや売却・活用方針を検討するための計算補助ツールです。特定の税率・補助金・不動産価格データを内蔵せず、すべてユーザー自身の入力値に基づき計算を行います。</p>
+        <p style="margin-bottom:8px;" data-i18n="terms_p2">2. 機会損失（想定運用利回り）・年間インフレ上昇率・不動産価値の年率変動・税優遇解除倍率などのv2追加パラメーターも、すべてユーザー任意の概算仮定であり、将来の成果・税額・市場価格を保証するものではありません。</p>
+        <p style="margin-bottom:8px;" data-i18n="terms_p3">3. 運営者は、本アプリの計算結果、グラフ、出力レポートの正確性・完全性・有用性について一切の保証を行いません。本アプリの利用により生じるいかなる損害・紛争についても、すべてユーザー自身の自己責任において利用するものとします。</p>
+        <p style="margin-bottom:12px;" data-i18n="terms_p4">4. 入力された物件データおよび見回りログは、すべてユーザーの端末内（LocalStorage）にのみ保存され、開発者サーバーへ送信されることはありません。</p>
+      </div>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" id="btnCloseTerms" class="btn btn-primary" data-i18n="btn_close">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script Start -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Enforce LTR globally
+      document.documentElement.setAttribute('dir', 'ltr');
+
+      // 8-Language Localization Dictionary (Part 1: ja, en, zh, ko)
+      const translations = {
+        ja: {
+          badge_free: "完全無料・オフライン",
+          app_title: "空き家 維持費 10年 シミュレーション v2｜売却・解体・賃貸比較",
+          btn_share: "知人に紹介",
+          btn_share_result: "結果をシェア",
+          print_header_title: "空き家・遊休資産 10年維持コスト＆活用・手放し比較レポート",
+          tab_calc: "📊 10年試算・4比較",
+          tab_portfolio: "🏢 物件ポートフォリオ",
+          tab_logs: "📝 見回り・支出ログ",
+          preset_heading: "⚡ サンプル値を試す（ワンタップ自動入力）：",
+          preset_jp_house: "① 日本の実家・木造戸建て例",
+          preset_warehouse: "② 空き店舗・倉庫例",
+          preset_western_house: "③ 欧米戸建て例 ($)",
+          btn_reset: "↺ 条件をリセット",
+          sec_basic: "1. 物件基本情報・現在の資産価値",
+          lbl_prop_name: "物件名・メモ",
+          default_prop_name: "実家（木造戸建て）",
+          default_cust_1: "自治会費・セキュリティ",
+          default_log_cat: "見回り点検",
+          tip_prop_name: "比較一覧や印刷レポートに表示される識別名です。自由に入力してください。",
+          lbl_current_val: "現在の想定売却価格",
+          tip_current_val: "不動産会社の簡易査定額や近隣相場など、現時点で売却した場合の目安額を入力してください。",
+          lbl_value_10y: "10年後の想定売却価格",
+          tip_value_10y: "老朽化や人口減少による10年後の想定売却価格（土地値のみ等）を入力してください。",
+          sec_annual_cost: "2. 年間維持コスト（放置・保有で毎年かかる費用）",
+          lbl_tax: "固定資産税・都市計画税（年額）",
+          tip_tax: "毎年届く固定資産税の納税通知書に記載された年税額を参照して入力してください。",
+          lbl_ins: "空き家保険・火災保険料（年額）",
+          tip_ins: "火災保険・地震保険・施設賠償責任保険などの年換算保険料（保険証券を参照）を入力してください。",
+          lbl_mgmt: "見回り・草刈り・除雪・管理費（年額）",
+          tip_mgmt: "空き家管理代行サービス、草刈り・除雪業者への委託費、交通費、共益費・HOA費等の年額です。",
+          lbl_repair: "修繕積立・水道光熱基本料（年額）",
+          tip_repair: "雨漏り・外壁・給湯器等の突発修繕の年平均積立目安、および水道・電気の基本料金の合計です。",
+          lbl_custom_expenses: "任意経費（カスタム項目 3枠・年額）",
+          tip_custom: "借地料、町内会費、警備システム料、浄化槽点検費など独自の年間費用を最大3項目まで自由に追加できます。",
+          ph_cust_name: "項目名（例：町内会費・警備）",
+          sec_exit_params: "3. 手放し・解体・賃貸活用の条件設定（シナリオ②〜④）",
+          lbl_sell_fee: "売却諸費用率（仲介手数料・登記等）",
+          tip_sell_fee: "仲介手数料や印紙代・測量費・登記費用などの売却時諸経費の目安割合（%）を入力してください。",
+          lbl_demo_cost: "③ 解体・更地化工事費",
+          tip_demo_cost: "建物の解体撤去および整地にかかる見積額を入力してください。",
+          lbl_land_price: "③ 更地化後の想定売却価格",
+          tip_land_price: "解体して更地にした状態で売却する場合の想定価格を入力してください。",
+          lbl_reno_cost: "④ 賃貸用 初期改修リフォーム費",
+          tip_reno_cost: "賃貸として貸し出すために必要な水回り・内装・設備の初期改修費用を入力してください。",
+          lbl_monthly_rent: "④ 想定月額賃料",
+          tip_monthly_rent: "近隣の類似賃貸物件の募集家賃を参考に、想定する月額賃料を入力してください。",
+          lbl_occupancy: "④ 想定稼働率（空室加味）",
+          tip_occupancy: "空室期間や管理委託手数料を織り込んだ実質稼働率（例：85%）を入力してください。",
+          acc_risk_title: "⚙️ 放置リスク・機会損失・インフレ上昇率のリアル試算（任意オプション）",
+          lbl_inflation: "年間維持費の想定インフレ上昇率（%/年）",
+          lbl_opp_yield: "今すぐ売却手残りの想定運用利回り（機会損失 %/年）",
+          lbl_asset_change: "不動産価値の年率変動（下落はマイナス %/年）",
+          lbl_tax_mult: "税優遇解除・ペナルティ倍率（固定資産税）",
+          unit_times: "倍",
+          btn_tax_1x: "通常 (1.0倍)",
+          btn_tax_3x: "特例解除・一般 (3倍)",
+          btn_tax_6x: "特例解除・小規模 (6倍)",
+          btn_calculate: "試算結果を更新する",
+          btn_save_prop: "ポートフォリオに保存",
+          sec_results: "4. 放置累積コスト ＆ 4シナリオ10年比較結果",
+          concl_label: "💡 意思決定サマリー（親族・共有者会議用）",
+          concl_burn_lbl: "維持コスト流出ペース",
+          concl_hold10_lbl: "10年放置（①現状維持）の結果",
+          concl_day_unit: "/日",
+          concl_month_unit: "/月",
+          concl_no_burn: "年間維持費は 0（流出なし）",
+          concl_loss_prefix: "10年後の想定純損失（マイナス）: ",
+          concl_profit_prefix: "10年後の想定純利益（手残り）: ",
+          concl_even: "10年後の収支はトントン（同額・0）です",
+          kpi_1y_cost: "初年度の維持コスト（年間支出）",
+          kpi_5y_cost: "5年放置の累積キャッシュ流出",
+          kpi_5y_sub: "資産価値を生まない純支出",
+          kpi_10y_cost: "10年放置の累積キャッシュ流出",
+          kpi_10y_sub: "※①現状維持の累積維持支出",
+          sc1_title: "① 現状維持（10年後に売却）",
+          sc1_cash_lbl: "10年間の累積維持支出（キャッシュ流出）",
+          sc1_net_lbl: "10年後純資産ベース（10年後売却手取 − 累積支出）",
+          sc2_title: "② 今すぐ売却（即手放し）",
+          sc2_net_lbl: "売却手残り確定額（運用益含む）",
+          sc2_diff_lbl: "①現状維持との10年後差額",
+          sc3_title: "③ 解体・更地化して売却",
+          sc3_net_lbl: "更地売却手残り額（解体費・諸費用控除後）",
+          sc3_diff_lbl: "①現状維持との10年後差額",
+          sc3_tax_note: "※建物を解体すると住宅用地特例が外れ、更地保有中の固定資産税が上がる場合があります。",
+          sc4_title: "④ 改修して賃貸活用（10年保有後売却）",
+          sc4_net_lbl: "10年後最終手残り（家賃純益＋10年後売却−改修費）",
+          sc4_be_lbl: "初期改修費の回収目安（損益分岐年数）",
+          leg_sc1: "① 現状維持（累積収支）",
+          leg_sc2: "② 今すぐ売却",
+          leg_sc3: "③ 解体・更地売却",
+          leg_sc4: "④ 改修・賃貸活用",
+          acc_yearly_title: "📅 0年〜10年 年度別キャッシュフロー詳細表（4シナリオ横並び）",
+          btn_export_yearly_csv: "年度別明細CSV出力",
+          th_year: "経過年",
+          btn_copy_summary: "親族・社内共有用テキストをコピー",
+          btn_print: "A4提案書 印刷 / PDF保存",
+          btn_export_csv: "CSVダウンロード",
+          disc_title: "【免責事項 / Disclaimer】",
+          disc_body: "本アプリの試算結果（インフレ上昇率・運用利回り・不動産価値変動・税額倍率の仮定値を含む）は、入力された数値に基づく概算シミュレーションであり、税務・法務・不動産鑑定評価・将来の売却価格・賃料収入・運用成果を保証するものではありません。実際の売却・解体・賃貸・相続等の判断にあたっては、必ず税理士・弁護士・宅地建物取引士等の専門家へご相談ください。",
+          port_title: "🏢 保有・検討物件ポートフォリオ一覧（複数物件比較）",
+          port_count_lbl: "登録物件数",
+          port_annual_lbl: "全物件 年間維持費合計",
+          port_10y_lbl: "全物件 10年累積コスト合計",
+          th_prop_name: "物件名",
+          th_annual_cost: "年間維持費",
+          th_10y_outflow: "10年累積支出",
+          th_best_exit: "最有力プラン",
+          th_best_net: "10年後手残り目安",
+          th_actions: "操作",
+          log_title: "📝 物件別 見回り・支出履歴ログ（空き家管理・収支管理表）",
+          btn_backup_json: "💾 JSONバックアップ",
+          btn_restore_json: "📂 JSON復元",
+          budget_title: "今年の記録済み実支出 / 年間維持費予算（タブ1連動）",
+          lbl_log_prop: "対象物件",
+          lbl_log_date: "実施日",
+          lbl_log_cat: "区分・作業内容",
+          ph_log_cat: "例：草刈り・通風換気・固定資産税納付",
+          tag_water: "通水・換気",
+          tag_mow: "草刈り・剪定",
+          tag_mail: "郵便物回収",
+          tag_repair: "修繕・雨漏り確認",
+          lbl_log_amt: "支出額（0円可）",
+          btn_add_log: "見回り・支出ログを記録する",
+          th_date: "日付",
+          th_log_cat: "区分・内容",
+          th_log_amt: "支出額",
+          faq_section_title: "📖 使い方・計算ロジック解説・よくある質問（FAQ）",
+          seo_h2: "空き家 維持費 10年 シミュレーションの活用ポイント",
+          seo_p1: "実家 相続 固定資産税 計算や空き家 放置 リスク 費用を把握せずに所有を続けると、10年間で数百万円単位の維持費が流出することがあります。本ツール（vacant property holding cost calculator）は、現在の売却・解体・賃貸の4シナリオを横並びで比較し、親族や共有者との意思決定をスムーズにするために設計されています。",
+          faq_q1: "Q1. 空き家 売却 解体 賃貸 比較はどのように計算されますか？",
+          faq_a1: "①現状維持は「10年後の想定売却手残り−10年分の累積維持費」、②今すぐ売却は「売却手残り（任意の運用利回りによる複利計算対応）」、③解体・更地売却は「更地売却手残り−解体費」、④賃貸活用は「（実質家賃収入−維持費）×10年＋10年後売却手残り−初期改修費」で概算します。",
+          faq_q2: "Q2. 建物を解体して更地にすると固定資産税はどうなりますか？",
+          faq_a2: "※建物を解体すると住宅用地特例が外れ、更地保有中の固定資産税が上がる場合があります。本ツールの「税優遇解除・ペナルティ倍率」ボタン（1倍・3倍・6倍）で影響額の目安を簡単に確認できます。",
+          faq_q3: "Q3. 入力したデータや空き家 管理 収支 管理表のログは安全ですか？",
+          faq_a3: "すべての数値・ポートフォリオ・見回りログはお使いの端末のブラウザ内（LocalStorage）にのみ保存され、外部サーバーへ送信されることは一切ありません。機種変更時はタブ3の「JSONバックアップ」をご利用ください。",
+          link_privacy: "プライバシーポリシー (Privacy Policy)",
+          link_terms: "利用規約・免責事項 (Terms & Disclaimer)",
+          footer_note: "※本アプリは完全無料・サーバー通信なしのオフライン対応ツールです。入力データはすべてお使いの端末（ブラウザ）内にのみ保存されます。",
+          terms_title: "利用規約・法的免責事項 (Terms & Disclaimer)",
+          terms_p1: "1. 本アプリは、不動産・空き家の維持管理コストや売却・活用方針を検討するための計算補助ツールです。特定の税率・補助金・不動産価格データを内蔵せず、すべてユーザー自身の入力値に基づき計算を行います。",
+          terms_p2: "2. 機会損失（想定運用利回り）・年間インフレ上昇率・不動産価値の年率変動・税優遇解除倍率などのv2追加パラメーターも、すべてユーザー任意の概算仮定であり、将来の成果・税額・市場価格を保証するものではありません。",
+          terms_p3: "3. 運営者は、本アプリの計算結果、グラフ、出力レポートの正確性・完全性・有用性について一切の保証を行いません。本アプリの利用により生じるいかなる損害・紛争についても、すべてユーザー自身の自己責任において利用するものとします。",
+          terms_p4: "4. 入力された物件データおよび見回りログは、すべてユーザーの端末内（LocalStorage）にのみ保存され、開発者サーバーへ送信されることはありません。",
+          btn_close: "閉じる",
+          msg_copied: "コピーしました！",
+          msg_saved: "ポートフォリオに保存しました！",
+          msg_loaded: "物件データを読み込みました",
+          msg_deleted: "削除しました",
+          msg_reset: "前提条件を初期値へリセットしました",
+          msg_log_added: "見回り・支出ログを記録しました",
+          msg_backup_ok: "JSONバックアップを保存しました",
+          msg_restore_ok: "バックアップデータを復元しました",
+          msg_restore_err: "JSONファイルの形式が正しくありません",
+          btn_load: "読込",
+          btn_del: "削除",
+          best_prefix: "最有力: ",
+          years_unit: "年",
+          never_payback: "10年超（回収困難）",
+          monthly_sub_prefix: "月額換算: ",
+          empty_list: "登録データはまだありません",
+          share_text: "空き家や遊休不動産を10年放置した時の維持費と「今すぐ売却・解体・賃貸」の損益分岐が一目でわかる無料シミュレータです！"
+        },
+        en: {
+          badge_free: "100% FREE / OFFLINE",
+          app_title: "Vacant Property Holding Cost Calculator v2 | 10Y Exit Calc",
+          btn_share: "Share App",
+          btn_share_result: "Share Result",
+          print_header_title: "Vacant Property 10-Year Holding Cost & Exit Comparison Report",
+          tab_calc: "📊 10Y Calc & 4 Exits",
+          tab_portfolio: "🏢 Property Portfolio",
+          tab_logs: "📝 Inspection & Expense Log",
+          preset_heading: "⚡ Try Sample Presets (One-Tap Fill):",
+          preset_jp_house: "① Suburban Wooden House",
+          preset_warehouse: "② Vacant Retail / Warehouse",
+          preset_western_house: "③ North American / EU House ($)",
+          btn_reset: "↺ Reset Inputs",
+          sec_basic: "1. Property Info & Estimated Market Value",
+          lbl_prop_name: "Property Name / Note",
+          default_prop_name: "Inherited Family House",
+          default_cust_1: "HOA / Security Fee",
+          default_log_cat: "Routine Inspection",
+          tip_prop_name: "Label shown in comparison tables and printed proposals.",
+          lbl_current_val: "Current Estimated Sale Value",
+          tip_current_val: "Estimated market price if sold today based on agent quotes or local comps.",
+          lbl_value_10y: "Projected Sale Value in 10 Years",
+          tip_value_10y: "Expected resale value after 10 years accounting for depreciation or land-only value.",
+          sec_annual_cost: "2. Annual Holding Costs (Yearly Cash Outflow)",
+          lbl_tax: "Annual Property Tax",
+          tip_tax: "Enter the annual property tax amount from your latest tax assessment bill.",
+          lbl_ins: "Vacant Property / Hazard Insurance (Annual)",
+          tip_ins: "Annual insurance premium for vacant building, fire, and liability coverage.",
+          lbl_mgmt: "Landscaping / Snow Removal / HOA / Security (Annual)",
+          tip_mgmt: "Annual fees for lawn care, snow clearing, HOA/condo fees, and property checks.",
+          lbl_repair: "Maintenance Reserve & Base Utilities (Annual)",
+          tip_repair: "Estimated yearly reserve for roof/plumbing repairs plus minimum water/electric base fees.",
+          lbl_custom_expenses: "Custom Annual Expenses (3 Flexible Slots)",
+          tip_custom: "Add up to 3 custom yearly expenses such as ground lease, security patrol, or septic service.",
+          ph_cust_name: "Expense Name (e.g., HOA / Security)",
+          sec_exit_params: "3. Exit, Demolition & Rental Parameters (Scenarios ②–④)",
+          lbl_sell_fee: "Selling Closing Costs (%)",
+          tip_sell_fee: "Estimated broker commission, legal, title, and closing fees as a percentage of sale price.",
+          lbl_demo_cost: "③ Demolition & Land Clearing Cost",
+          tip_demo_cost: "Contractor estimate to demolish the structure and clear the lot.",
+          lbl_land_price: "③ Cleared Land Sale Value",
+          tip_land_price: "Estimated sale price of the vacant lot after demolition.",
+          lbl_reno_cost: "④ Rental Rehab / Renovation Cost",
+          tip_reno_cost: "Upfront remodeling cost required to make the property rentable.",
+          lbl_monthly_rent: "④ Projected Monthly Rent",
+          tip_monthly_rent: "Expected monthly rental income based on comparable local listings.",
+          lbl_occupancy: "④ Expected Occupancy Rate (%)",
+          tip_occupancy: "Net effective occupancy rate factoring in vacancy and management fees (e.g., 85%).",
+          acc_risk_title: "⚙️ Real-World Risk, Opportunity Cost & Inflation Options",
+          lbl_inflation: "Annual Maintenance Cost Inflation (%/yr)",
+          lbl_opp_yield: "Investment Yield on Immediate Sale Proceeds (%/yr)",
+          lbl_asset_change: "Annual Property Value Change (Negative for drop %/yr)",
+          lbl_tax_mult: "Property Tax Exemption Loss Multiplier",
+          unit_times: "x",
+          btn_tax_1x: "Normal (1.0x)",
+          btn_tax_3x: "General Penalty (3x)",
+          btn_tax_6x: "Residential Loss (6x)",
+          btn_calculate: "Update 10Y Simulation",
+          btn_save_prop: "Save to Portfolio",
+          sec_results: "4. Cumulative Holding Outflow & 4-Scenario 10Y Comparison",
+          concl_label: "💡 Decision Summary (For Family / Co-Owner Meetings)",
+          concl_burn_lbl: "Holding Cost Cash Burn Rate",
+          concl_hold10_lbl: "10-Year Hold As-Is Outcome",
+          concl_day_unit: "/day",
+          concl_month_unit: "/mo",
+          concl_no_burn: "Annual holding cost is 0 (no outflow)",
+          concl_loss_prefix: "Projected 10Y Net Loss: ",
+          concl_profit_prefix: "Projected 10Y Net Profit (Cash Left): ",
+          concl_even: "10-Year outcome is break-even (0)",
+          kpi_1y_cost: "Year-1 Holding Cost (Annual Outflow)",
+          kpi_5y_cost: "5-Year Cumulative Cash Outflow",
+          kpi_5y_sub: "Pure cash burn with zero equity gain",
+          kpi_10y_cost: "10-Year Cumulative Cash Outflow",
+          kpi_10y_sub: "*Cumulative maintenance in Scenario ①",
+          sc1_title: "① Hold As-Is (Sell in Year 10)",
+          sc1_cash_lbl: "10-Year Cumulative Maintenance Outflow",
+          sc1_net_lbl: "Year-10 Net Equity (Y10 Net Sale − 10Y Outflow)",
+          sc2_title: "② Sell Immediately (Exit Now)",
+          sc2_net_lbl: "Immediate Net Proceeds (Incl. Yield)",
+          sc2_diff_lbl: "10Y Advantage vs. Hold As-Is",
+          sc3_title: "③ Demolish & Sell Cleared Land",
+          sc3_net_lbl: "Net Land Proceeds (After Demo & Fees)",
+          sc3_diff_lbl: "10Y Advantage vs. Hold As-Is",
+          sc3_tax_note: "*Note: Demolishing a building may remove residential tax exemptions and raise property taxes while holding vacant land.",
+          sc4_title: "④ Renovate & Rent Out (Sell in Y10)",
+          sc4_net_lbl: "Year-10 Net Position (Net Rent + Y10 Sale − Rehab)",
+          sc4_be_lbl: "Rehab Payback Period (Break-Even)",
+          leg_sc1: "① Hold As-Is",
+          leg_sc2: "② Sell Now",
+          leg_sc3: "③ Demolish & Sell",
+          leg_sc4: "④ Rehab & Rent",
+          acc_yearly_title: "📅 Year-by-Year Cashflow Table (Year 0 to 10)",
+          btn_export_yearly_csv: "Export Yearly CSV",
+          th_year: "Year",
+          btn_copy_summary: "Copy Summary Text for Family / Team",
+          btn_print: "Print A4 Proposal / Save PDF",
+          btn_export_csv: "Download CSV",
+          disc_title: "[Disclaimer]",
+          disc_body: "All figures and v2 optional assumptions (inflation, opportunity yield, property value change, tax multiplier) are approximate estimates based solely on user inputs and do not guarantee tax, legal, appraisal, future sale value, or investment outcomes. Consult qualified professionals before making decisions.",
+          port_title: "🏢 Saved Property Portfolio (Multi-Asset Comparison)",
+          port_count_lbl: "Saved Properties",
+          port_annual_lbl: "Total Annual Holding Cost",
+          port_10y_lbl: "Total 10-Year Cumulative Outflow",
+          th_prop_name: "Property",
+          th_annual_cost: "Annual Cost",
+          th_10y_outflow: "10Y Outflow",
+          th_best_exit: "Top Strategy",
+          th_best_net: "10Y Net Est.",
+          th_actions: "Actions",
+          log_title: "📝 Property Inspection & Expense Log (Budget Tracker)",
+          btn_backup_json: "💾 JSON Backup",
+          btn_restore_json: "📂 JSON Restore",
+          budget_title: "This Year's Logged Expenses / Annual Budget (Tab 1)",
+          lbl_log_prop: "Property",
+          lbl_log_date: "Date",
+          lbl_log_cat: "Activity / Expense Category",
+          ph_log_cat: "e.g., Lawn mowing, Roof check, Property tax",
+          tag_water: "Water & Airing",
+          tag_mow: "Lawn & Pruning",
+          tag_mail: "Mail Pickup",
+          tag_repair: "Roof & Repair Check",
+          lbl_log_amt: "Expense Amount (0 allowed)",
+          btn_add_log: "Add Log Entry",
+          th_date: "Date",
+          th_log_cat: "Category / Note",
+          th_log_amt: "Amount",
+          faq_section_title: "📖 How to Use, Logic Guide & FAQ",
+          seo_h2: "Why Use a Vacant Property Holding Cost Calculator?",
+          seo_p1: "Keeping an empty house without tracking the cost of keeping empty house 10 years can quietly drain savings. This sell vs rent inherited house calculator helps families compare demolish vs sell house calculator scenarios alongside a vacant home maintenance budget tracker.",
+          faq_q1: "Q1. How are the 4 exit scenarios compared?",
+          faq_a1: "Hold As-Is subtracts 10Y maintenance from Y10 net sale value; Sell Now computes immediate net proceeds (plus optional compounding yield); Demolish & Sell subtracts demolition cost from cleared land sale value; Rehab & Rent adds 10Y net rent plus Y10 net sale minus renovation cost.",
+          faq_q2: "Q2. Does demolishing a house affect property taxes?",
+          faq_a2: "In many regions, demolishing a building may remove residential tax exemptions and raise property taxes while holding vacant land. Use the tax multiplier buttons (1x, 3x, 6x) to test the potential impact.",
+          faq_q3: "Q3. Where is my property and budget log data stored?",
+          faq_a3: "All data stays strictly inside your browser's LocalStorage with zero server uploads. Use JSON Backup in Tab 3 whenever switching devices.",
+          link_privacy: "Privacy Policy",
+          link_terms: "Terms & Disclaimer",
+          footer_note: "*100% free & offline-ready. All data is stored locally on your device only; nothing is uploaded to external servers.",
+          terms_title: "Terms of Use & Legal Disclaimer",
+          terms_p1: "1. This tool assists in estimating vacant property holding costs and exit options. It contains no fixed tax rates or market data; all outputs rely exclusively on user-entered values.",
+          terms_p2: "2. Optional v2 parameters (inflation, opportunity yield, annual asset value change, tax multiplier) are user-defined assumptions and do not guarantee future returns or tax amounts.",
+          terms_p3: "3. The operator makes no warranties regarding accuracy, completeness, or financial outcomes. Users assume full responsibility for all decisions made using this app.",
+          terms_p4: "4. All property records and inspection logs are stored strictly in your browser's LocalStorage and are never transmitted to any server.",
+          btn_close: "Close",
+          msg_copied: "Copied to clipboard!",
+          msg_saved: "Saved to portfolio!",
+          msg_loaded: "Property loaded",
+          msg_deleted: "Deleted",
+          msg_reset: "Inputs reset to defaults",
+          msg_log_added: "Log entry recorded",
+          msg_backup_ok: "JSON backup downloaded",
+          msg_restore_ok: "Backup restored successfully",
+          msg_restore_err: "Invalid JSON backup file format",
+          btn_load: "Load",
+          btn_del: "Delete",
+          best_prefix: "Best: ",
+          years_unit: " yrs",
+          never_payback: "> 10 yrs",
+          monthly_sub_prefix: "Monthly avg: ",
+          empty_list: "No records saved yet",
+          share_text: "Check out this free Vacant Property 10Y Cost & Exit Simulator to compare holding costs vs. selling, demolishing, or renting!"
+        },
+        zh: {
+          badge_free: "完全免费 · 离线可用",
+          app_title: "空置房产10年持有成本与处置决策模拟器 v2",
+          btn_share: "推荐给好友",
+          btn_share_result: "分享结果",
+          print_header_title: "空置房产10年持有成本及出售·拆除·出租对比报告",
+          tab_calc: "📊 10年测算与4方案对比",
+          tab_portfolio: "🏢 多套房产组合管理",
+          tab_logs: "📝 巡检与支出日志",
+          preset_heading: "⚡ 一键填入示例数据体验：",
+          preset_jp_house: "① 木结构住宅示例",
+          preset_warehouse: "② 空置商铺/仓库示例",
+          preset_western_house: "③ 欧美独立屋示例 ($)",
+          btn_reset: "↺ 重置条件",
+          sec_basic: "1. 房产基本信息与当前估值",
+          lbl_prop_name: "房产名称/备注",
+          default_prop_name: "老家闲置住宅",
+          default_cust_1: "物业/安保费",
+          default_log_cat: "定期巡检",
+          tip_prop_name: "用于对比列表和打印报告的识别名称。",
+          lbl_current_val: "当前预计出售价格",
+          tip_current_val: "参考中介估价或周边行情填写当前出售预估价。",
+          lbl_value_10y: "10年后预计出售价格",
+          tip_value_10y: "考虑折旧老化后的10年后预估售价（或仅土地残值）。",
+          sec_annual_cost: "2. 年度持有成本（每年固定支出）",
+          lbl_tax: "房产税/土地税（年额）",
+          tip_tax: "请参考年度纳税通知书填写。",
+          lbl_ins: "空置房屋保险/火灾险（年额）",
+          tip_ins: "填写年度财产险及责任险保费。",
+          lbl_mgmt: "巡检/除草/除雪/物业管理费（年额）",
+          tip_mgmt: "代管服务、除草除雪、物业HOA及交通巡检年费。",
+          lbl_repair: "维修准备金与水电基础费（年额）",
+          tip_repair: "屋顶外墙等突发修缮年均预留及水电基础月租年总额。",
+          lbl_custom_expenses: "自定义年度费用（3项灵活栏位）",
+          tip_custom: "可自由添加地租、安保系统费、化粪池维护等年度支出。",
+          ph_cust_name: "项目名称（如：物业/安保）",
+          sec_exit_params: "3. 出售・拆除・出租条件设置（方案②〜④）",
+          lbl_sell_fee: "出售交易税费率（中介/登记等）",
+          tip_sell_fee: "填写中介佣金、印花税、过户登记等交易成本百分比。",
+          lbl_demo_cost: "③ 房屋拆除及平整土地费用",
+          tip_demo_cost: "拆除建筑并清理地块的工程预算。",
+          lbl_land_price: "③ 拆除后净地预计售价",
+          tip_land_price: "拆除房屋变为净地后的预计出售价格。",
+          lbl_reno_cost: "④ 出租用初期装修改造费",
+          tip_reno_cost: "满足出租条件所需的厨卫及室内翻新费用。",
+          lbl_monthly_rent: "④ 预计月租金",
+          tip_monthly_rent: "参考周边同类房源填写预计月租金。",
+          lbl_occupancy: "④ 预计出租率（含空置折算）",
+          tip_occupancy: "扣除空置期与托管费后的实际净出租率（如85%）。",
+          acc_risk_title: "⚙️ 闲置风险・机会成本・通胀率高级测算（可选）",
+          lbl_inflation: "年维护费预计通胀上涨率（%/年）",
+          lbl_opp_yield: "立即出售资金的预计年化收益（机会成本 %/年）",
+          lbl_asset_change: "房产价值年率变动（下跌填负数 %/年）",
+          lbl_tax_mult: "取消税收优惠倍率（房产税）",
+          unit_times: "倍",
+          btn_tax_1x: "正常 (1.0倍)",
+          btn_tax_3x: "一般解除 (3倍)",
+          btn_tax_6x: "小规模解除 (6倍)",
+          btn_calculate: "更新10年测算结果",
+          btn_save_prop: "保存至房产组合",
+          sec_results: "4. 空置累计支出与4方案10年对比结果",
+          concl_label: "💡 决策摘要（家人/共有者会议用）",
+          concl_burn_lbl: "维护成本流出速度",
+          concl_hold10_lbl: "空置10年（①维持现状）结果",
+          concl_day_unit: "/天",
+          concl_month_unit: "/月",
+          concl_no_burn: "年维护费为 0（无资金流出）",
+          concl_loss_prefix: "10年后预计净亏损：",
+          concl_profit_prefix: "10年后预计净利润（结余）：",
+          concl_even: "10年后收支平衡（0）",
+          kpi_1y_cost: "首年持有成本（年支出）",
+          kpi_5y_cost: "空置5年累计现金流出",
+          kpi_5y_sub: "不产生收益的纯资金消耗",
+          kpi_10y_cost: "空置10年累计现金流出",
+          kpi_10y_sub: "※方案①的10年累计维护支出",
+          sc1_title: "① 维持现状（10年后出售）",
+          sc1_cash_lbl: "10年累计维护支出（现金流出）",
+          sc1_net_lbl: "10年后净资产结余（10年后净售价 − 累计支出）",
+          sc2_title: "② 立即出售（马上变现）",
+          sc2_net_lbl: "立即出售净到手（含理财收益）",
+          sc2_diff_lbl: "与①维持现状的10年差额",
+          sc3_title: "③ 拆除房屋后净地出售",
+          sc3_net_lbl: "净地出售到手金额（扣拆除及交易费）",
+          sc3_diff_lbl: "与①维持现状的10年差额",
+          sc3_tax_note: "※注意：拆除房屋后可能失去住宅用地税收优惠，导致空地持有期间房产税上升。",
+          sc4_title: "④ 装修改造后出租（10年后出售）",
+          sc4_net_lbl: "10年后最终净结余（净租金+10年后售价−装修费）",
+          sc4_be_lbl: "初期装修费回收周期（盈亏平衡）",
+          leg_sc1: "① 维持现状",
+          leg_sc2: "② 立即出售",
+          leg_sc3: "③ 拆除售地",
+          leg_sc4: "④ 装修出租",
+          acc_yearly_title: "📅 0年〜10年 分年度现金流明细表",
+          btn_export_yearly_csv: "导出年度明细CSV",
+          th_year: "年份",
+          btn_copy_summary: "复制家人/团队共享摘要文本",
+          btn_print: "A4报告打印 / 保存PDF",
+          btn_export_csv: "下载CSV表格",
+          disc_title: "【免责声明 / Disclaimer】",
+          disc_body: "本应用测算结果（含通胀率、理财收益、房价变动、税额倍率假设）仅基于用户输入数值进行粗略模拟，不构成税务、法律或房产评估保证。决策前请咨询专业顾问。",
+          port_title: "🏢 已保存房产组合对比列表",
+          port_count_lbl: "已登记房产数",
+          port_annual_lbl: "全部房产年维护费合计",
+          port_10y_lbl: "全部房产10年累计支出",
+          th_prop_name: "房产名称",
+          th_annual_cost: "年维护费",
+          th_10y_outflow: "10年累计支出",
+          th_best_exit: "最优方案",
+          th_best_net: "10年后结余预估",
+          th_actions: "操作",
+          log_title: "📝 房产巡检与支出记录日志",
+          btn_backup_json: "💾 JSON备份",
+          btn_restore_json: "📂 JSON恢复",
+          budget_title: "今年已记录支出 / 年维护费预算（联动标签1）",
+          lbl_log_prop: "目标房产",
+          lbl_log_date: "日期",
+          lbl_log_cat: "事项/支出类别",
+          ph_log_cat: "例：除草通风、屋顶检查、缴纳房产税",
+          tag_water: "通水・通风",
+          tag_mow: "除草・修剪",
+          tag_mail: "取信件",
+          tag_repair: "修缮・漏雨检查",
+          lbl_log_amt: "支出金额（可填0）",
+          btn_add_log: "记录巡检/支出日志",
+          th_date: "日期",
+          th_log_cat: "事项内容",
+          th_log_amt: "金额",
+          faq_section_title: "📖 使用说明・计算逻辑与常见问题（FAQ）",
+          seo_h2: "空置房产10年持有成本模拟要点",
+          seo_p1: "本工具帮助您对比维持现状、立即出售、拆除售地和装修改造出租四种方案的10年资金差异，避免因长期闲置造成隐性资产流失。",
+          faq_q1: "Q1. 四个方案如何计算？",
+          faq_a1: "维持现状扣除10年累计维护费；立即出售支持复利机会成本；拆除售地扣除拆除费；出租方案汇总10年净租金与期末净售价并扣除装修费。",
+          faq_q2: "Q2. 拆除房屋后房产税会变化吗？",
+          faq_a2: "※拆除房屋后可能失去住宅用地税收优惠，空地持有期间税负可能上升。可用倍率按钮（1x/3x/6x）测算影响。",
+          faq_q3: "Q3. 数据安全吗？",
+          faq_a3: "所有数据仅存储在本地浏览器 LocalStorage，不上传服务器。更换设备时可使用 JSON 备份。",
+          link_privacy: "隐私政策 (Privacy Policy)",
+          link_terms: "使用条款与免责声明",
+          footer_note: "※本工具完全免费且支持离线使用，所有数据仅保存在您的设备本地浏览器中。",
+          terms_title: "使用条款与法律免责声明",
+          terms_p1: "1. 本应用为房产持有与处置决策辅助计算工具，完全依据用户输入计算。",
+          terms_p2: "2. v2新增的通胀、收益率、房价变动、税额倍率均为用户自设假设，不保证未来结果。",
+          terms_p3: "3. 运营方不对计算结果准确性或未来经济收益作任何保证。",
+          terms_p4: "4. 所有数据仅存储于本地浏览器（LocalStorage），不上传服务器。",
+          btn_close: "关闭",
+          msg_copied: "已复制到剪贴板！",
+          msg_saved: "已保存至房产组合！",
+          msg_loaded: "已加载房产数据",
+          msg_deleted: "已删除",
+          msg_reset: "已重置为默认值",
+          msg_log_added: "已记录日志",
+          msg_backup_ok: "JSON备份已下载",
+          msg_restore_ok: "备份已恢复",
+          msg_restore_err: "JSON文件格式不正确",
+          btn_load: "加载",
+          btn_del: "删除",
+          best_prefix: "推荐: ",
+          years_unit: "年",
+          never_payback: "超过10年",
+          monthly_sub_prefix: "月均支出: ",
+          empty_list: "暂无保存记录",
+          share_text: "推荐这款免费的《空置房产10年持有成本与处置决策模拟器》，一键对比持有、出售、拆除和出租的10年净收益！"
+        },
+        ko: {
+          badge_free: "완전 무료 · 오프라인",
+          app_title: "빈집·유휴부동산 10년 유지비 & 처분 판단 시뮬레이터 v2",
+          btn_share: "지인에게 공유",
+          btn_share_result: "결과 공유",
+          print_header_title: "빈집·유휴부동산 10년 유지비 및 매각·철거·임대 비교 보고서",
+          tab_calc: "📊 10년 시산 & 4대 비교",
+          tab_portfolio: "🏢 보유 부동산 포트폴리오",
+          tab_logs: "📝 순찰·지출 관리 로그",
+          preset_heading: "⚡ 샘플 데이터 체험 (원탭 자동 입력):",
+          preset_jp_house: "① 단독주택 샘플",
+          preset_warehouse: "② 공실 상가·창고 샘플",
+          preset_western_house: "③ 해외 단독주택 샘플 ($)",
+          btn_reset: "↺ 조건 초기화",
+          sec_basic: "1. 부동산 기본정보 및 현재 자산가치",
+          lbl_prop_name: "부동산명·메모",
+          default_prop_name: "빈집 단독주택",
+          default_cust_1: "보안·관리비",
+          default_log_cat: "정기 순찰 점검",
+          tip_prop_name: "비교표 및 인쇄 보고서에 표시될 이름입니다.",
+          lbl_current_val: "현재 예상 매각가",
+          tip_current_val: "현재 시점에 매각할 경우의 예상 시세를 입력하세요.",
+          lbl_value_10y: "10년 후 예상 매각가",
+          tip_value_10y: "노후화를 반영한 10년 후 예상 매각가(토지가치 등)를 입력하세요.",
+          sec_annual_cost: "2. 연간 유지비용 (방치 시 매년 발생하는 지출)",
+          lbl_tax: "재산세·보유세 (연액)",
+          tip_tax: "매년 고지되는 재산세 납세고지서 금액을 입력하세요.",
+          lbl_ins: "빈집 화재·배상책임 보험료 (연액)",
+          tip_ins: "화재보험 및 시설배상책임보험의 연간 보험료를 입력하세요.",
+          lbl_mgmt: "순찰·제초·제설·관리비 (연액)",
+          tip_mgmt: "관리대행, 제초·제설, 관리비·HOA 등의 연간 비용입니다.",
+          lbl_repair: "수선충당금·수도광열 기본료 (연액)",
+          tip_repair: "누수·외벽 보수 적립금과 수도·전기 기본요금의 연간 합계입니다.",
+          lbl_custom_expenses: "임의 경비 (사용자 지정 3칸 · 연액)",
+          tip_custom: "토지임대료, 보안경비료 등 기타 연간 비용을 최대 3개까지 추가할 수 있습니다.",
+          ph_cust_name: "항목명 (예: 보안경비·관리비)",
+          sec_exit_params: "3. 매각·철거·임대활용 조건 설정 (시나리오 ②~④)",
+          lbl_sell_fee: "매각 제비용률 (중개수수료·등기 등)",
+          tip_sell_fee: "중개보수 및 등기·제세공과금 비율(%)을 입력하세요.",
+          lbl_demo_cost: "③ 건물 철거·나대지 정비 비용",
+          tip_demo_cost: "건물 철거 및 부지 정리에 소요되는 견적 금액입니다.",
+          lbl_land_price: "③ 철거 후 나대지 예상 매각가",
+          tip_land_price: "건물을 철거하고 토지만 매각할 경우의 예상가입니다.",
+          lbl_reno_cost: "④ 임대용 초기 리모델링 비용",
+          tip_reno_cost: "임대 수익화를 위한 초기 수리·인테리어 비용입니다.",
+          lbl_monthly_rent: "④ 예상 월 임대료",
+          tip_monthly_rent: "인근 시세를 참고하여 예상 월세를 입력하세요.",
+          lbl_occupancy: "④ 예상 가동률 (공실 반영 %)",
+          tip_occupancy: "공실 기간과 관리수수료를 반영한 실질 가동률(예: 85%)입니다.",
+          acc_risk_title: "⚙️ 방치 리스크·기회비용·인플레이션 옵션",
+          lbl_inflation: "연간 유지비 예상 상승률 (%/년)",
+          lbl_opp_yield: "즉시 매각 대금 예상 운용 수익률 (기회비용 %/년)",
+          lbl_asset_change: "부동산 가치 연율 변동 (하락은 마이너스 %/년)",
+          lbl_tax_mult: "세제 혜택 해제·페널티 배율 (재산세)",
+          unit_times: "배",
+          btn_tax_1x: "일반 (1.0배)",
+          btn_tax_3x: "특례해제·일반 (3배)",
+          btn_tax_6x: "특례해제·소규모 (6배)",
+          btn_calculate: "시산 결과 업데이트",
+          btn_save_prop: "포트폴리오에 저장",
+          sec_results: "4. 방치 누적비용 & 4가지 시나리오 10년 비교",
+          concl_label: "💡 의사결정 요약 (가족·공동소유자 회의용)",
+          concl_burn_lbl: "유지비용 유출 속도",
+          concl_hold10_lbl: "10년 방치 (①현상유지) 결과",
+          concl_day_unit: "/일",
+          concl_month_unit: "/월",
+          concl_no_burn: "연간 유지비가 0 (유출 없음)",
+          concl_loss_prefix: "10년 후 예상 순손실: ",
+          concl_profit_prefix: "10년 후 예상 순이익(잔액): ",
+          concl_even: "10년 후 수지가 동일(0)합니다",
+          kpi_1y_cost: "초년도 유지비용 (연간 지출)",
+          kpi_5y_cost: "5년 방치 누적 현금유출",
+          kpi_5y_sub: "자산가치 상승 없는 순수 지출",
+          kpi_10y_cost: "10년 방치 누적 현금유출",
+          kpi_10y_sub: "※시나리오 ①의 누적 유지지출",
+          sc1_title: "① 현상 유지 (10년 후 매각)",
+          sc1_cash_lbl: "10년간 누적 유지지출 (현금 유출)",
+          sc1_net_lbl: "10년 후 순자산 기준 (10년 후 매각대금 − 누적지출)",
+          sc2_title: "② 즉시 매각 (바로 처분)",
+          sc2_net_lbl: "즉시 매각 실수령액 (운용수익 포함)",
+          sc2_diff_lbl: "①현상유지 대비 10년 후 차액",
+          sc3_title: "③ 철거 후 나대지 매각",
+          sc3_net_lbl: "나대지 매각 실수령액 (철거비·제비용 공제 후)",
+          sc3_diff_lbl: "①현상유지 대비 10년 후 차액",
+          sc3_tax_note: "※주의: 건물을 철거하면 주택용지 특례가 제외되어 나대지 보유 중 재산세가 오를 수 있습니다.",
+          sc4_title: "④ 리모델링 후 임대 (10년 보유 후 매각)",
+          sc4_net_lbl: "10년 후 최종 실수령 (순임대수익+10년후매각−수리비)",
+          sc4_be_lbl: "초기 수리비 회수 기간 (손익분기)",
+          leg_sc1: "① 현상 유지",
+          leg_sc2: "② 즉시 매각",
+          leg_sc3: "③ 철거·토지매각",
+          leg_sc4: "④ 리모델링·임대",
+          acc_yearly_title: "📅 0년~10년 연도별 현금흐름 상세표",
+          btn_export_yearly_csv: "연도별 CSV 출력",
+          th_year: "연차",
+          btn_copy_summary: "가족·팀 공유용 요약 텍스트 복사",
+          btn_print: "A4 제안서 인쇄 / PDF 저장",
+          btn_export_csv: "CSV 다운로드",
+          disc_title: "【면책조항 / Disclaimer】",
+          disc_body: "본 앱의 시산 결과(인플레이션·운용수익률·가치변동·세율 배율 가정 포함)는 입력값 기반의 개략적 시뮬레이션이며 미래 수익이나 세액을 보장하지 않습니다.",
+          port_title: "🏢 등록 부동산 포트폴리오 일람",
+          port_count_lbl: "등록 부동산 수",
+          port_annual_lbl: "전체 연간 유지비 합계",
+          port_10y_lbl: "전체 10년 누적비용 합계",
+          th_prop_name: "부동산명",
+          th_annual_cost: "연간 유지비",
+          th_10y_outflow: "10년 누적지출",
+          th_best_exit: "최유력 플랜",
+          th_best_net: "10년 후 예상잔액",
+          th_actions: "관리",
+          log_title: "📝 부동산별 순찰·지출 이력 로그",
+          btn_backup_json: "💾 JSON 백업",
+          btn_restore_json: "📂 JSON 복원",
+          budget_title: "올해 기록된 실지출 / 연간 유지비 예산 (탭1 연동)",
+          lbl_log_prop: "대상 부동산",
+          lbl_log_date: "실시일",
+          lbl_log_cat: "구분·작업내용",
+          ph_log_cat: "예: 제초작업, 환기점검, 재산세 납부",
+          tag_water: "통수·환기",
+          tag_mow: "제초·전정",
+          tag_mail: "우편물 회수",
+          tag_repair: "수선·누수 확인",
+          lbl_log_amt: "지출액 (0원 가능)",
+          btn_add_log: "순찰·지출 로그 기록",
+          th_date: "날짜",
+          th_log_cat: "구분·내용",
+          th_log_amt: "지출액",
+          faq_section_title: "📖 사용법·계산 로직 및 자주 묻는 질문 (FAQ)",
+          seo_h2: "빈집 10년 유지비 시뮬레이션 활용 포인트",
+          seo_p1: "빈집 유지비를 파악하지 않으면 10년간 큰 자금이 유출됩니다. 본 도구로 4가지 시나리오를 비교하여 합리적인 결정을 내리세요.",
+          faq_q1: "Q1. 4가지 시나리오는 어떻게 비교되나요?",
+          faq_a1: "현상유지, 즉시매각(기회비용 복리 반영), 철거 후 매각, 리모델링 임대 시나리오의 10년 순자산 잔액을 비교합니다.",
+          faq_q2: "Q2. 건물 철거 시 재산세는 어떻게 되나요?",
+          faq_a2: "※철거 시 주택용지 특례 제외로 재산세가 상승할 수 있습니다. 배율 버튼(1x/3x/6x)으로 테스트해 보세요.",
+          faq_q3: "Q3. 입력 데이터는 안전한가요?",
+          faq_a3: "모든 데이터는 브라우저 LocalStorage에만 저장되며 외부로 전송되지 않습니다. 기기 변경 시 JSON 백업을 이용하세요.",
+          link_privacy: "개인정보 처리방침 (Privacy Policy)",
+          link_terms: "이용약관 및 면책조항",
+          footer_note: "※본 앱은 완전 무료·오프라인 지원 도구이며 모든 데이터는 기기 내부(브라우저)에만 저장됩니다.",
+          terms_title: "이용약관 및 법적 면책조항",
+          terms_p1: "1. 본 앱은 부동산 유지비 및 처분 전략 검토를 위한 계산 보조 도구입니다.",
+          terms_p2: "2. v2 추가 옵션은 모두 사용자 임의 가정이며 미래 결과를 보장하지 않습니다.",
+          terms_p3: "3. 운영자는 계산 결과의 정확성이나 미래 수익을 보증하지 않습니다.",
+          terms_p4: "4. 모든 데이터는 기기 내 LocalStorage에만 저장됩니다.",
+          btn_close: "닫기",
+          msg_copied: "클립보드에 복사되었습니다!",
+          msg_saved: "포트폴리오에 저장되었습니다!",
+          msg_loaded: "데이터를 불러왔습니다",
+          msg_deleted: "삭제되었습니다",
+          msg_reset: "초기값으로 리셋되었습니다",
+          msg_log_added: "로그가 기록되었습니다",
+          msg_backup_ok: "JSON 백업이 저장되었습니다",
+          msg_restore_ok: "백업이 복원되었습니다",
+          msg_restore_err: "잘못된 JSON 파일 형식입니다",
+          btn_load: "불러오기",
+          btn_del: "삭제",
+          best_prefix: "추천: ",
+          years_unit: "년",
+          never_payback: "10년 초과",
+          monthly_sub_prefix: "월 환산: ",
+          empty_list: "저장된 데이터가 없습니다",
+          share_text: "빈집·유휴부동산 10년 유지비와 즉시 매각·철거·임대 손익분기를 한눈에 비교하는 무료 시뮬레이터를 사용해 보세요!"
+        },
+
+es: {
+          badge_free: "100% GRATIS / SIN CONEXIÓN",
+          app_title: "Simulador 10 Años: Costo y Venta de Inmueble Vacío v2",
+          btn_share: "Compartir App",
+          btn_share_result: "Compartir Resultado",
+          print_header_title: "Informe Comparativo a 10 Años: Mantenimiento vs. Venta / Demolición / Alquiler",
+          tab_calc: "📊 Cálculo 10A y 4 Opciones",
+          tab_portfolio: "🏢 Cartera de Inmuebles",
+          tab_logs: "📝 Registro de Visitas y Gastos",
+          preset_heading: "⚡ Probar ejemplos rápidos (1 clic):",
+          preset_jp_house: "① Casa Unifamiliar",
+          preset_warehouse: "② Local / Nave Vacía",
+          preset_western_house: "③ Vivienda Residencial ($)",
+          btn_reset: "↺ Restablecer",
+          sec_basic: "1. Datos del Inmueble y Valor Estimado",
+          lbl_prop_name: "Nombre / Nota del Inmueble",
+          default_prop_name: "Casa Familiar Heredada",
+          default_cust_1: "Comunidad / Alarma",
+          default_log_cat: "Inspección Rutinaria",
+          tip_prop_name: "Nombre identificador para listas e informes impresos.",
+          lbl_current_val: "Valor de Venta Actual Estimado",
+          tip_current_val: "Precio estimado si se vende hoy según tasación o mercado local.",
+          lbl_value_10y: "Valor de Venta Proyectado en 10 Años",
+          tip_value_10y: "Valor estimado tras 10 años considerando deterioro o solo valor del terreno.",
+          sec_annual_cost: "2. Costos Anuales de Mantenimiento",
+          lbl_tax: "Impuesto Predial / IBI (Anual)",
+          tip_tax: "Ingrese el impuesto anual según su recibo fiscal.",
+          lbl_ins: "Seguro de Inmueble Vacío / Incendios (Anual)",
+          tip_ins: "Prima anual del seguro de propiedad y responsabilidad civil.",
+          lbl_mgmt: "Jardinería / Limpieza / Comunidad HOA / Vigilancia (Anual)",
+          tip_mgmt: "Gastos anuales de mantenimiento exterior, comunidad o custodia.",
+          lbl_repair: "Reserva de Reparaciones y Suministros Base (Anual)",
+          tip_repair: "Provisión anual para reparaciones imprevistas y cuotas mínimas de agua/luz.",
+          lbl_custom_expenses: "Gastos Anuales Personalizados (3 espacios)",
+          tip_custom: "Añada hasta 3 gastos anuales propios (alarma, tasa municipal, etc.).",
+          ph_cust_name: "Concepto (ej. Alarma / Comunidad)",
+          sec_exit_params: "3. Parámetros de Venta, Demolición y Alquiler (②–④)",
+          lbl_sell_fee: "Gastos de Venta (%)",
+          tip_sell_fee: "Porcentaje estimado de comisión inmobiliaria, notaría y registro.",
+          lbl_demo_cost: "③ Costo de Demolición y Desescombro",
+          tip_demo_cost: "Presupuesto para demoler la edificación y limpiar el terreno.",
+          lbl_land_price: "③ Valor de Venta del Terreno Limpio",
+          tip_land_price: "Precio estimado de venta del solar tras la demolición.",
+          lbl_reno_cost: "④ Reforma Inicial para Alquiler",
+          tip_reno_cost: "Inversión inicial necesaria para poner la propiedad en alquiler.",
+          lbl_monthly_rent: "④ Alquiler Mensual Estimado",
+          tip_monthly_rent: "Renta mensual esperada según inmuebles similares en la zona.",
+          lbl_occupancy: "④ Tasa de Ocupación Estimada (%)",
+          tip_occupancy: "Ocupación neta descontando vacíos y gestión (ej. 85%).",
+          acc_risk_title: "⚙️ Riesgo, Costo de Oportunidad e Inflación (Opcional)",
+          lbl_inflation: "Inflación Anual de Mantenimiento (%/año)",
+          lbl_opp_yield: "Rendimiento de Venta Inmediata (%/año)",
+          lbl_asset_change: "Variación Anual del Inmueble (Negativo=Baja %/año)",
+          lbl_tax_mult: "Multiplicador por Pérdida de Exención Fiscal",
+          unit_times: "x",
+          btn_tax_1x: "Normal (1.0x)",
+          btn_tax_3x: "General (3x)",
+          btn_tax_6x: "Residencial (6x)",
+          btn_calculate: "Actualizar Simulación 10 Años",
+          btn_save_prop: "Guardar en Cartera",
+          sec_results: "4. Gasto Acumulado y Comparativa 10 Años (4 Escenarios)",
+          concl_label: "💡 Resumen de Decisión (Para Familia / Equipo)",
+          concl_burn_lbl: "Ritmo de Salida de Mantenimiento",
+          concl_hold10_lbl: "Resultado de Mantener 10 Años (①)",
+          concl_day_unit: "/día",
+          concl_month_unit: "/mes",
+          concl_no_burn: "El costo anual es 0 (sin salida)",
+          concl_loss_prefix: "Pérdida Neta Estimada a 10 Años: ",
+          concl_profit_prefix: "Ganancia Neta Estimada a 10 Años: ",
+          concl_even: "El resultado a 10 años es neutral (0)",
+          kpi_1y_cost: "Costo Año 1 (Mantenimiento Anual)",
+          kpi_5y_cost: "Salida Acumulada en 5 Años",
+          kpi_5y_sub: "Gasto puro sin retorno",
+          kpi_10y_cost: "Salida Acumulada en 10 Años",
+          kpi_10y_sub: "*Gasto acumulado en Escenario ①",
+          sc1_title: "① Mantener Tal Cual (Vender en Año 10)",
+          sc1_cash_lbl: "Gasto Acumulado de Mantenimiento (10 Años)",
+          sc1_net_lbl: "Patrimonio Neto Año 10 (Venta A10 − Gasto 10A)",
+          sc2_title: "② Vender Ahora (Salida Inmediata)",
+          sc2_net_lbl: "Efectivo Neto (Incl. Rendimiento)",
+          sc2_diff_lbl: "Diferencia a 10 Años vs. Mantener",
+          sc3_title: "③ Demoler y Vender Terreno",
+          sc3_net_lbl: "Neto por Venta de Solar (Tras Demolición)",
+          sc3_diff_lbl: "Diferencia a 10 Años vs. Mantener",
+          sc3_tax_note: "*Nota: Demoler puede eliminar exenciones residenciales y elevar el impuesto predial del terreno.",
+          sc4_title: "④ Reformar y Alquilar (Vender en A10)",
+          sc4_net_lbl: "Resultado Neto Año 10 (Renta Neta + Venta A10 − Reforma)",
+          sc4_be_lbl: "Recuperación de Reforma (Punto de Equilíbrio)",
+          leg_sc1: "① Mantener",
+          leg_sc2: "② Vender Ahora",
+          leg_sc3: "③ Demoler y Vender",
+          leg_sc4: "④ Reformar y Alquilar",
+          acc_yearly_title: "📅 Tabla de Flujo de Caja Anual (Año 0 a 10)",
+          btn_export_yearly_csv: "Exportar CSV Anual",
+          th_year: "Año",
+          btn_copy_summary: "Copiar Resumen para Familia / Equipo",
+          btn_print: "Imprimir Propuesta A4 / Guardar PDF",
+          btn_export_csv: "Descargar CSV",
+          disc_title: "[Aviso Legal / Disclaimer]",
+          disc_body: "Los resultados (incluidos supuestos de inflación, rendimiento, variación de valor y multiplicador fiscal) son estimaciones aproximadas basadas en sus datos.",
+          port_title: "🏢 Cartera de Inmuebles Guardados",
+          port_count_lbl: "Inmuebles Registrados",
+          port_annual_lbl: "Costo Anual Total",
+          port_10y_lbl: "Salida Acumulada 10 Años Total",
+          th_prop_name: "Inmueble",
+          th_annual_cost: "Costo Anual",
+          th_10y_outflow: "Gasto 10A",
+          th_best_exit: "Mejor Opción",
+          th_best_net: "Neto Est. 10A",
+          th_actions: "Acciones",
+          log_title: "📝 Registro de Inspecciones y Gastos",
+          btn_backup_json: "💾 Respaldo JSON",
+          btn_restore_json: "📂 Restaurar JSON",
+          budget_title: "Gastos Registrados Este Año / Presupuesto Anual (Tab 1)",
+          lbl_log_prop: "Inmueble",
+          lbl_log_date: "Fecha",
+          lbl_log_cat: "Actividad / Concepto",
+          ph_log_cat: "ej. Desbroce, Revisión tejado, Impuesto",
+          tag_water: "Agua y Ventilación",
+          tag_mow: "Jardinería / Poda",
+          tag_mail: "Correo",
+          tag_repair: "Revisión / Goteras",
+          lbl_log_amt: "Importe (0 permitido)",
+          btn_add_log: "Guardar Registro",
+          th_date: "Fecha",
+          th_log_cat: "Concepto",
+          th_log_amt: "Importe",
+          faq_section_title: "📖 Guía de Uso, Lógica y Preguntas Frecuentes (FAQ)",
+          seo_h2: "Cómo aprovechar la simulación de 10 años",
+          seo_p1: "Compare el costo de mantener un inmueble vacío frente a venderlo, demolerlo o alquilarlo para tomar decisiones claras en familia.",
+          faq_q1: "Q1. ¿Cómo se comparan los 4 escenarios?",
+          faq_a1: "Mantener descuenta gastos acumulados de 10 años; Vender calcula efectivo neto más rendimiento opcional; Demoler descuenta obra; Alquilar suma rentas netas y venta final.",
+          faq_q2: "Q2. ¿Aumentan los impuestos tras demoler?",
+          faq_a2: "En muchos casos demoler retira beneficios fiscales residenciales. Use los botones 1x/3x/6x para simular el impacto.",
+          faq_q3: "Q3. ¿Dónde se guardan mis datos?",
+          faq_a3: "Todo se almacena localmente en LocalStorage sin enviarse a servidores. Use Respaldo JSON al cambiar de dispositivo.",
+          link_privacy: "Política de Privacidad",
+          link_terms: "Términos y Exención de Responsabilidad",
+          footer_note: "*100% gratuita y sin conexión. Todos los datos se guardan solo en su navegador local.",
+          terms_title: "Términos de Uso y Aviso Legal",
+          terms_p1: "1. Herramienta de cálculo auxiliar basada exclusivamente en valores ingresados por el usuario.",
+          terms_p2: "2. Los parámetros v2 son supuestos opcionales y no garantizan resultados futuros.",
+          terms_p3: "3. El operador no garantiza la exactitud ni asume responsabilidad por decisiones tomadas.",
+          terms_p4: "4. Los datos se almacenan únicamente en el LocalStorage de su dispositivo.",
+          btn_close: "Cerrar",
+          msg_copied: "¡Copiado al portapapeles!",
+          msg_saved: "¡Guardado en la cartera!",
+          msg_loaded: "Inmueble cargado",
+          msg_deleted: "Eliminado",
+          msg_reset: "Valores restablecidos",
+          msg_log_added: "Registro añadido",
+          msg_backup_ok: "Respaldo JSON guardado",
+          msg_restore_ok: "Respaldo restaurado",
+          msg_restore_err: "Formato JSON inválido",
+          btn_load: "Cargar",
+          btn_del: "Borrar",
+          best_prefix: "Mejor: ",
+          years_unit: " años",
+          never_payback: "> 10 años",
+          monthly_sub_prefix: "Promedio mensual: ",
+          empty_list: "Aún no hay registros guardados",
+          share_text: "¡Descubre este simulador gratuito para calcular el costo a 10 años de un inmueble vacío y comparar venta, demolición o alquiler!"
+        },
+        pt: {
+          badge_free: "100% GRÁTIS / OFFLINE",
+          app_title: "Simulador 10 Anos: Custo e Venda de Imóvel Vazio v2",
+          btn_share: "Compartilhar App",
+          btn_share_result: "Compartilhar",
+          print_header_title: "Relatório Comparativo de 10 Anos: Manutenção vs. Venda / Demolição / Aluguel",
+          tab_calc: "📊 Cálculo 10A e 4 Cenários",
+          tab_portfolio: "🏢 Portfólio de Imóveis",
+          tab_logs: "📝 Histórico de Vistorias e Gastos",
+          preset_heading: "⚡ Testar exemplos prontos (1 toque):",
+          preset_jp_house: "① Casa Residencial",
+          preset_warehouse: "② Loja / Galpão Vazio",
+          preset_western_house: "③ Imóvel Urbano ($)",
+          btn_reset: "↺ Resetar",
+          sec_basic: "1. Dados do Imóvel e Valor Estimado",
+          lbl_prop_name: "Nome / Nota do Imóvel",
+          default_prop_name: "Casa Residencial Herdada",
+          default_cust_1: "Condomínio / Segurança",
+          default_log_cat: "Vistoria de Rotina",
+          tip_prop_name: "Identificação exibida na lista comparativa e impressão.",
+          lbl_current_val: "Valor Estimado de Venda Atual",
+          tip_current_val: "Valor de mercado estimado para venda imediata.",
+          lbl_value_10y: "Valor Projetado de Venda em 10 Anos",
+          tip_value_10y: "Valor estimado após 10 anos considerando depreciação ou apenas o terreno.",
+          sec_annual_cost: "2. Custos Anuais de Manutenção",
+          lbl_tax: "IPTU / Imposto Predial (Anual)",
+          tip_tax: "Informe o valor anual do imposto predial.",
+          lbl_ins: "Seguro de Imóvel Vazio / Incêndio (Anual)",
+          tip_ins: "Prêmio anual do seguro patrimonial e responsabilidade civil.",
+          lbl_mgmt: "Capina / Limpeza / Condomínio HOA / Vigilância (Anual)",
+          tip_mgmt: "Despesas anuais com zeladoria, condomínio e manutenção externa.",
+          lbl_repair: "Reserva de Reparos e Tarifas Básicas (Anual)",
+          tip_repair: "Reserva anual para reparos emergenciais e taxas mínimas de água/luz.",
+          lbl_custom_expenses: "Despesas Anuais Personalizadas (3 campos)",
+          tip_custom: "Adicione até 3 despesas anuais extras (alarme, foro, etc.).",
+          ph_cust_name: "Nome da despesa (ex: Condomínio)",
+          sec_exit_params: "3. Parâmetros de Venda, Demolição e Aluguel (②–④)",
+          lbl_sell_fee: "Custos de Venda (%)",
+          tip_sell_fee: "Percentual estimado de corretagem, escritura e registro.",
+          lbl_demo_cost: "③ Custo de Demolição e Limpeza do Terreno",
+          tip_demo_cost: "Orçamento para demolir a construção e limpar o lote.",
+          lbl_land_price: "③ Valor de Venda do Terreno Limpo",
+          tip_land_price: "Preço estimado do terreno após a demolição.",
+          lbl_reno_cost: "④ Reforma Inicial para Aluguel",
+          tip_reno_cost: "Investimento inicial necessário para disponibilizar o imóvel para locação.",
+          lbl_monthly_rent: "④ Aluguel Mensal Estimado",
+          tip_monthly_rent: "Valor mensal esperado com base em imóveis semelhantes na região.",
+          lbl_occupancy: "④ Taxa de Ocupação Estimada (%)",
+          tip_occupancy: "Ocupação líquida considerando vacância e taxa de administração (ex: 85%).",
+          acc_risk_title: "⚙️ Risco, Custo de Oportunidade e Inflação (Opcional)",
+          lbl_inflation: "Inflação Anual de Manutenção (%/ano)",
+          lbl_opp_yield: "Rendimento da Venda Imediata (%/ano)",
+          lbl_asset_change: "Variação Anual do Imóvel (Negativo=Queda %/ano)",
+          lbl_tax_mult: "Multiplicador por Perda de Isenção Fiscal",
+          unit_times: "x",
+          btn_tax_1x: "Normal (1.0x)",
+          btn_tax_3x: "Geral (3x)",
+          btn_tax_6x: "Residencial (6x)",
+          btn_calculate: "Atualizar Simulação 10 Anos",
+          btn_save_prop: "Salvar no Portfólio",
+          sec_results: "4. Gasto Acumulado e Comparativo de 10 Anos (4 Cenários)",
+          concl_label: "💡 Resumo de Decisão (Reuniões Familiares)",
+          concl_burn_lbl: "Ritmo de Saída de Manutenção",
+          concl_hold10_lbl: "Resultado em 10 Anos (① Manter)",
+          concl_day_unit: "/dia",
+          concl_month_unit: "/mês",
+          concl_no_burn: "Custo anual é 0 (sem saída)",
+          concl_loss_prefix: "Prejuízo Líquido Est. em 10 Anos: ",
+          concl_profit_prefix: "Lucro Líquido Est. em 10 Anos: ",
+          concl_even: "Resultado em 10 anos é neutro (0)",
+          kpi_1y_cost: "Custo Ano 1 (Manutenção Anual)",
+          kpi_5y_cost: "Saída Acumulada em 5 Anos",
+          kpi_5y_sub: "Gasto puro sem retorno",
+          kpi_10y_cost: "Saída Acumulada em 10 Anos",
+          kpi_10y_sub: "*Gasto acumulado no Cenário ①",
+          sc1_title: "① Manter Como Está (Vender no Ano 10)",
+          sc1_cash_lbl: "Gasto Acumulado de Manutenção (10 Anos)",
+          sc1_net_lbl: "Patrimônio Líquido Ano 10 (Venda A10 − Gasto 10A)",
+          sc2_title: "② Vender Agora (Saída Imediata)",
+          sc2_net_lbl: "Valor Líquido (Incl. Rendimento)",
+          sc2_diff_lbl: "Diferença em 10 Anos vs. Manter",
+          sc3_title: "③ Demolir e Vender Terreno",
+          sc3_net_lbl: "Líquido da Venda do Terreno (Após Demolição)",
+          sc3_diff_lbl: "Diferença em 10 Anos vs. Manter",
+          sc3_tax_note: "*Nota: Demolir pode remover isenções residenciais e aumentar o imposto sobre o terreno.",
+          sc4_title: "④ Reformar e Alugar (Vender no A10)",
+          sc4_net_lbl: "Saldo Líquido Ano 10 (Aluguel Líq. + Venda A10 − Reforma)",
+          sc4_be_lbl: "Retorno da Reforma (Ponto de Equilíbrio)",
+          leg_sc1: "① Manter",
+          leg_sc2: "② Vender Agora",
+          leg_sc3: "③ Demolir e Vender",
+          leg_sc4: "④ Reformar e Alugar",
+          acc_yearly_title: "📅 Tabela de Fluxo de Caixa Anual (Ano 0 a 10)",
+          btn_export_yearly_csv: "Exportar CSV Anual",
+          th_year: "Ano",
+          btn_copy_summary: "Copiar Resumo para Família / Equipe",
+          btn_print: "Imprimir Proposta A4 / Salvar PDF",
+          btn_export_csv: "Baixar CSV",
+          disc_title: "[Isenção de Responsabilidade / Disclaimer]",
+          disc_body: "Os resultados (incluindo inflação, rendimento, variação de valor e multiplicador fiscal) são estimativas aproximadas baseadas nos dados inseridos.",
+          port_title: "🏢 Portfólio de Imóveis Salvos",
+          port_count_lbl: "Imóveis Cadastrados",
+          port_annual_lbl: "Custo Anual Total",
+          port_10y_lbl: "Saída Acumulada 10 Anos Total",
+          th_prop_name: "Imóvel",
+          th_annual_cost: "Custo Anual",
+          th_10y_outflow: "Gasto 10A",
+          th_best_exit: "Melhor Estratégia",
+          th_best_net: "Líquido Est. 10A",
+          th_actions: "Ações",
+          log_title: "📝 Registro de Vistorias e Despesas",
+          btn_backup_json: "💾 Backup JSON",
+          btn_restore_json: "📂 Restaurar JSON",
+          budget_title: "Gastos Registrados Neste Ano / Orçamento Anual (Tab 1)",
+          lbl_log_prop: "Imóvel",
+          lbl_log_date: "Data",
+          lbl_log_cat: "Atividade / Categoria",
+          ph_log_cat: "ex: Capina, Vistoria telhado, IPTU",
+          tag_water: "Água e Ventilação",
+          tag_mow: "Capina / Poda",
+          tag_mail: "Correspondência",
+          tag_repair: "Reparos / Goteiras",
+          lbl_log_amt: "Valor (0 permitido)",
+          btn_add_log: "Registrar Vistoria / Gasto",
+          th_date: "Data",
+          th_log_cat: "Descrição",
+          th_log_amt: "Valor",
+          faq_section_title: "📖 Guia de Uso, Lógica e Perguntas Frequentes (FAQ)",
+          seo_h2: "Como usar o simulador de 10 anos",
+          seo_p1: "Compare o custo de manter um imóvel vazio com venda, demolição ou aluguel para tomar decisões seguras.",
+          faq_q1: "Q1. Como os 4 cenários são comparados?",
+          faq_a1: "Manter desconta gastos de 10 anos; Vender calcula valor líquido com rendimento opcional; Demoler desconta obra; Alugar soma aluguéis líquidos e venda final.",
+          faq_q2: "Q2. O imposto aumenta após demolir?",
+          faq_a2: "Em muitas regiões sim. Use os botões 1x/3x/6x para simular.",
+          faq_q3: "Q3. Meus dados estão seguros?",
+          faq_a3: "Tudo fica salvo apenas no LocalStorage do seu navegador. Use Backup JSON ao trocar de aparelho.",
+          link_privacy: "Política de Privacidade",
+          link_terms: "Termos e Isenção de Responsabilidade",
+          footer_note: "*100% gratuito e offline. Todos os dados são salvos apenas no navegador do seu dispositivo.",
+          terms_title: "Termos de Uso e Aviso Legal",
+          terms_p1: "1. Ferramenta auxiliar baseada exclusivamente nos dados digitados.",
+          terms_p2: "2. Parâmetros v2 são hipóteses opcionais sem garantia de resultados futuros.",
+          terms_p3: "3. O operador não garante exatidão nem resultados financeiros.",
+          terms_p4: "4. Todos os dados ficam salvos apenas no LocalStorage do seu aparelho.",
+          btn_close: "Fechar",
+          msg_copied: "Copiado para a área de transferência!",
+          msg_saved: "Salvo no portfólio!",
+          msg_loaded: "Imóvel carregado",
+          msg_deleted: "Excluído",
+          msg_reset: "Valores redefinidos",
+          msg_log_added: "Registro adicionado",
+          msg_backup_ok: "Backup JSON salvo",
+          msg_restore_ok: "Backup restaurado",
+          msg_restore_err: "Formato JSON inválido",
+          btn_load: "Abrir",
+          btn_del: "Excluir",
+          best_prefix: "Melhor: ",
+          years_unit: " anos",
+          never_payback: "> 10 anos",
+          monthly_sub_prefix: "Média mensal: ",
+          empty_list: "Nenhum registro salvo ainda",
+          share_text: "Conheça este simulador gratuito para calcular o custo de 10 anos de um imóvel vazio e comparar venda, demolição ou aluguel!"
+        },
+        fr: {
+          badge_free: "100% GRATUIT / HORS LIGNE",
+          app_title: "Simulateur 10 Ans : Coût et Cession de Bien Vacant v2",
+          btn_share: "Partager l'App",
+          btn_share_result: "Partager",
+          print_header_title: "Rapport Comparatif sur 10 Ans : Conservation vs Vente / Démolition / Location",
+          tab_calc: "📊 Simulation 10 Ans (4 Scénarios)",
+          tab_portfolio: "🏢 Portefeuille Immobilier",
+          tab_logs: "📝 Journal d'Inspection et Dépenses",
+          preset_heading: "⚡ Tester un exemple (1 clic) :",
+          preset_jp_house: "① Maison Individuelle",
+          preset_warehouse: "② Local Commercial / Entrepôt",
+          preset_western_house: "③ Résidence Standard ($)",
+          btn_reset: "↺ Réinitialiser",
+          sec_basic: "1. Informations du Bien et Valeur Estimée",
+          lbl_prop_name: "Nom / Note du Bien",
+          default_prop_name: "Maison Familiale Héritée",
+          default_cust_1: "Copropriété / Alarme",
+          default_log_cat: "Visite d'Inspection",
+          tip_prop_name: "Nom affiché dans les comparatifs et rapports imprimés.",
+          lbl_current_val: "Valeur de Vente Actuelle Estimée",
+          tip_current_val: "Prix estimé en cas de vente immédiate selon le marché local.",
+          lbl_value_10y: "Valeur de Vente Projetée à 10 Ans",
+          tip_value_10y: "Valeur estimée dans 10 ans après vétusté ou valeur terrain seul.",
+          sec_annual_cost: "2. Coûts Annuels de Conservation",
+          lbl_tax: "Taxe Foncière (Annuelle)",
+          tip_tax: "Saisissez le montant annuel de votre avis de taxe foncière.",
+          lbl_ins: "Assurance Bien Vacant / Incendie (Annuelle)",
+          tip_ins: "Prime annuelle d'assurance propriétaire non occupant.",
+          lbl_mgmt: "Entretien Jardin / Déneigement / Copropriété / Gardiennage (Annuel)",
+          tip_mgmt: "Frais annuels d'entretien extérieur, charges de copropriété et visites.",
+          lbl_repair: "Provision Travaux & Abonnements Eau/Élec (Annuel)",
+          tip_repair: "Réserve annuelle pour réparations imprévues et abonnements de base.",
+          lbl_custom_expenses: "Dépenses Annuelles Personnalisées (3 lignes)",
+          tip_custom: "Ajoutez jusqu'à 3 charges annuelles spécifiques (alarme, redevance, etc.).",
+          ph_cust_name: "Libellé (ex. Alarme / Syndic)",
+          sec_exit_params: "3. Paramètres Vente, Démolition et Location (②–④)",
+          lbl_sell_fee: "Frais de Vente (%)",
+          tip_sell_fee: "Pourcentage estimé des frais d'agence, diagnostics et actes.",
+          lbl_demo_cost: "③ Coût de Démolition et Remise en État du Terrain",
+          tip_demo_cost: "Devis estimé pour démolir le bâtiment et nettoyer la parcelle.",
+          lbl_land_price: "③ Valeur de Vente du Terrain Nu",
+          tip_land_price: "Prix de vente estimé du terrain après démolition.",
+          lbl_reno_cost: "④ Travaux Initiaux de Rénovation Locative",
+          tip_reno_cost: "Budget travaux requis pour mettre le bien en location.",
+          lbl_monthly_rent: "④ Loyer Mensuel Estimé",
+          tip_monthly_rent: "Loyer mensuel attendu selon les biens similaires du secteur.",
+          lbl_occupancy: "④ Taux d'Occupation Estimé (%)",
+          tip_occupancy: "Taux net intégrant vacance locative et frais de gestion (ex. 85%).",
+          acc_risk_title: "⚙️ Risque, Coût d'Opportunité et Inflation (Optionnel)",
+          lbl_inflation: "Inflation Annuelle d'Entretien (%/an)",
+          lbl_opp_yield: "Rendement de Vente Immédiate (%/an)",
+          lbl_asset_change: "Variation Annuelle de Valeur (Négatif=Baisse %/an)",
+          lbl_tax_mult: "Multiplicateur Taxe Foncière (Perte d'Exonération)",
+          unit_times: "x",
+          btn_tax_1x: "Normal (1.0x)",
+          btn_tax_3x: "Général (3x)",
+          btn_tax_6x: "Résidentiel (6x)",
+          btn_calculate: "Mettre à jour la Simulation",
+          btn_save_prop: "Enregistrer au Portefeuille",
+          sec_results: "4. Coût Cumulé et Comparaison sur 10 Ans (4 Scénarios)",
+          concl_label: "💡 Synthèse de Décision (Réunions Familiales)",
+          concl_burn_lbl: "Rythme de Sortie d'Entretien",
+          concl_hold10_lbl: "Résultat à 10 Ans (① Conserver)",
+          concl_day_unit: "/j",
+          concl_month_unit: "/mois",
+          concl_no_burn: "Coût annuel de 0 (aucune sortie)",
+          concl_loss_prefix: "Perte Nette Est. à 10 Ans : ",
+          concl_profit_prefix: "Profit Net Est. à 10 Ans : ",
+          concl_even: "Résultat à 10 ans équilibré (0)",
+          kpi_1y_cost: "Coût Année 1 (Conservation)",
+          kpi_5y_cost: "Sortie Cumulée sur 5 Ans",
+          kpi_5y_sub: "Dépense pure sans création de valeur",
+          kpi_10y_cost: "Sortie Cumulée sur 10 Ans",
+          kpi_10y_sub: "*Dépense cumulée du Scénario ①",
+          sc1_title: "① Conserver en l'État (Vente à 10 Ans)",
+          sc1_cash_lbl: "Dépenses Cumulées d'Entretien (10 Ans)",
+          sc1_net_lbl: "Patrimoine Net à 10 Ans (Vente A10 − Dépenses 10A)",
+          sc2_title: "② Vendre Immédiatement",
+          sc2_net_lbl: "Produit Net (Incl. Rendement)",
+          sc2_diff_lbl: "Écart à 10 Ans vs. Conservation",
+          sc3_title: "③ Démolir et Vendre le Terrain",
+          sc3_net_lbl: "Produit Net Terrain (Après Démolition)",
+          sc3_diff_lbl: "Écart à 10 Ans vs. Conservation",
+          sc3_tax_note: "*Note : La démolition peut supprimer l'exonération résidentielle et augmenter la taxe foncière.",
+          sc4_title: "④ Rénover et Louer (Vente à 10 Ans)",
+          sc4_net_lbl: "Bilan Net à 10 Ans (Loyers Nets + Vente A10 − Travaux)",
+          sc4_be_lbl: "Retour sur Travaux (Point Mort)",
+          leg_sc1: "① Conserver",
+          leg_sc2: "② Vendre Maintenant",
+          leg_sc3: "③ Démolir & Vendre",
+          leg_sc4: "④ Rénover & Louer",
+          acc_yearly_title: "📅 Tableau de Flux Annuels (Année 0 à 10)",
+          btn_export_yearly_csv: "Exporter CSV Annuel",
+          th_year: "Année",
+          btn_copy_summary: "Copier le Résumé (Famille / Équipe)",
+          btn_print: "Imprimer Proposition A4 / PDF",
+          btn_export_csv: "Télécharger CSV",
+          disc_title: "[Avertissement / Disclaimer]",
+          disc_body: "Les résultats (y compris inflation, rendement, variation de valeur et multiplicateur fiscal) sont des estimations basées sur vos saisies.",
+          port_title: "🏢 Portefeuille des Biens Enregistrés",
+          port_count_lbl: "Biens Enregistrés",
+          port_annual_lbl: "Coût Annuel Total",
+          port_10y_lbl: "Sortie Cumulée 10 Ans Totale",
+          th_prop_name: "Bien",
+          th_annual_cost: "Coût Annuel",
+          th_10y_outflow: "Dépense 10A",
+          th_best_exit: "Meilleure Option",
+          th_best_net: "Net Est. 10A",
+          th_actions: "Actions",
+          log_title: "📝 Journal d'Inspection et Dépenses",
+          btn_backup_json: "💾 Sauvegarde JSON",
+          btn_restore_json: "📂 Restaurer JSON",
+          budget_title: "Dépenses Enregistrées Cette Année / Budget Annuel (Tab 1)",
+          lbl_log_prop: "Bien Concerné",
+          lbl_log_date: "Date",
+          lbl_log_cat: "Activité / Dépense",
+          ph_log_cat: "ex. Débroussaillage, Toiture, Taxe foncière",
+          tag_water: "Eau & Aération",
+          tag_mow: "Tonte & Taille",
+          tag_mail: "Courrier",
+          tag_repair: "Fuites & Travaux",
+          lbl_log_amt: "Montant (0 autorisé)",
+          btn_add_log: "Ajouter au Journal",
+          th_date: "Date",
+          th_log_cat: "Libellé",
+          th_log_amt: "Montant",
+          faq_section_title: "📖 Guide d'Utilisation, Logique et FAQ",
+          seo_h2: "Bien utiliser le simulateur sur 10 ans",
+          seo_p1: "Comparez le coût de conservation d'un bien vacant avec la vente, la démolition ou la location.",
+          faq_q1: "Q1. Comment les 4 scénarios sont-ils comparés ?",
+          faq_a1: "Chaque scénario calcule la position nette à 10 ans selon vos propres saisies.",
+          faq_q2: "Q2. La taxe foncière augmente-t-elle après démolition ?",
+          faq_a2: "Oui, dans certains cas. Utilisez les boutons 1x/3x/6x pour tester l'impact.",
+          faq_q3: "Q3. Mes données sont-elles en sécurité ?",
+          faq_a3: "Tout reste stocké localement dans LocalStorage sans envoi serveur. Utilisez la sauvegarde JSON.",
+          link_privacy: "Politique de Confidentialité",
+          link_terms: "Conditions d'Utilisation et Mentions",
+          footer_note: "*100% gratuit et hors ligne. Toutes vos données restent stockées localement sur votre appareil.",
+          terms_title: "Conditions d'Utilisation et Mentions Légales",
+          terms_p1: "1. Outil d'aide au calcul reposant sur les données saisies par l'utilisateur.",
+          terms_p2: "2. Les options v2 sont des hypothèses personnelles sans garantie de résultat.",
+          terms_p3: "3. L'éditeur ne garantit ni l'exactitude ni les résultats financiers.",
+          terms_p4: "4. Les données sont conservées uniquement dans le LocalStorage.",
+          btn_close: "Fermer",
+          msg_copied: "Copié dans le presse-papiers !",
+          msg_saved: "Enregistré dans le portefeuille !",
+          msg_loaded: "Bien chargé",
+          msg_deleted: "Supprimé",
+          msg_reset: "Paramètres réinitialisés",
+          msg_log_added: "Entrée ajoutée au journal",
+          msg_backup_ok: "Sauvegarde JSON enregistrée",
+          msg_restore_ok: "Sauvegarde restaurée",
+          msg_restore_err: "Format JSON invalide",
+          btn_load: "Charger",
+          btn_del: "Suppr.",
+          best_prefix: "Optimal : ",
+          years_unit: " ans",
+          never_payback: "> 10 ans",
+          monthly_sub_prefix: "Moyenne mensuelle : ",
+          empty_list: "Aucun enregistrement",
+          share_text: "Découvrez ce simulateur gratuit pour évaluer le coût sur 10 ans d'un bien vacant et comparer vente, démolition ou location !"
+        },
+        de: {
+          badge_free: "100% KOSTENLOS / OFFLINE",
+          app_title: "Leerstand 10J Kosten- & Verkaufs-Simulator v2",
+          btn_share: "App Teilen",
+          btn_share_result: "Teilen",
+          print_header_title: "10-Jahres-Vergleichsbericht: Leerstandskosten vs. Verkauf / Abriss / Vermietung",
+          tab_calc: "📊 10J-Rechner & 4 Szenarien",
+          tab_portfolio: "🏢 Immobilien-Portfolio",
+          tab_logs: "📝 Kontroll- & Ausgabenlog",
+          preset_heading: "⚡ Beispieldaten testen (1-Klick):",
+          preset_jp_house: "① Einfamilienhaus",
+          preset_warehouse: "② Leerstehendes Gewerbe / Lager",
+          preset_western_house: "③ Wohnhaus Standard ($)",
+          btn_reset: "↺ Zurücksetzen",
+          sec_basic: "1. Objektdaten & Geschätzter Marktwert",
+          lbl_prop_name: "Objektname / Notiz",
+          default_prop_name: "Geerbtes Einfamilienhaus",
+          default_cust_1: "Hausgeld / Wachdienst",
+          default_log_cat: "Regelmäßige Kontrolle",
+          tip_prop_name: "Bezeichnung für Vergleichstabellen und Ausdrucke.",
+          lbl_current_val: "Aktueller Geschätzter Verkaufswert",
+          tip_current_val: "Geschätzter Verkaufspreis bei sofortigem Verkauf.",
+          lbl_value_10y: "Prognostizierter Verkaufswert in 10 Jahren",
+          tip_value_10y: "Erwarteter Restwert nach 10 Jahren (z. B. reiner Bodenwert).",
+          sec_annual_cost: "2. Jährliche Unterhaltskosten",
+          lbl_tax: "Grundsteuer (Jährlich)",
+          tip_tax: "Jährliche Grundsteuer laut Grundsteuerbescheid eingeben.",
+          lbl_ins: "Leerstands- / Gebäudeversicherung (Jährlich)",
+          tip_ins: "Jährliche Versicherungsprämie für Gebäude und Haftpflicht.",
+          lbl_mgmt: "Grünpflege / Winterdienst / Hausgeld / Wachdienst (Jährlich)",
+          tip_mgmt: "Jährliche Kosten für Grundstückspflege, Hausverwaltung und Kontrollen.",
+          lbl_repair: "Instandhaltungsrücklage & Grundgebühren (Jährlich)",
+          tip_repair: "Jährliche Rücklage für Reparaturen sowie Wasser-/Strom-Grundgebühren.",
+          lbl_custom_expenses: "Eigene Jährliche Kosten (3 Freifelder)",
+          tip_custom: "Bis zu 3 individuelle jährliche Kostenpunkte hinzufügen.",
+          ph_cust_name: "Kostenart (z. B. Wachdienst)",
+          sec_exit_params: "3. Parameter für Verkauf, Abriss & Vermietung (②–④)",
+          lbl_sell_fee: "Verkaufsnebenkosten (%)",
+          tip_sell_fee: "Geschätzte Makler-, Notar- und Grundbuchkosten in Prozent.",
+          lbl_demo_cost: "③ Abriss- & Räumungskosten",
+          tip_demo_cost: "Geschätzte Kosten für Gebäudeabriss und Grundstücksräumung.",
+          lbl_land_price: "③ Verkaufswert unbebautes Grundstück",
+          tip_land_price: "Erwarteter Verkaufspreis des Grundstücks nach Abriss.",
+          lbl_reno_cost: "④ Anfängliche Sanierungskosten (Vermietung)",
+          tip_reno_cost: "Investitionsbedarf für die Vermietbarkeit des Objekts.",
+          lbl_monthly_rent: "④ Erwartete Monatsmiete",
+          tip_monthly_rent: "Erzielbare Kaltmiete pro Monat laut lokalem Mietspiegel.",
+          lbl_occupancy: "④ Erwartete Auslastung (%)",
+          tip_occupancy: "Netto-Auslastung inkl. Leerstandsrisiko & Verwaltung (z. B. 85%).",
+          acc_risk_title: "⚙️ Risiko, Opportunitätskosten & Inflation (Optional)",
+          lbl_inflation: "Jährliche Kosteninflation (%/Jahr)",
+          lbl_opp_yield: "Anlagerendite bei Sofortverkauf (%/Jahr)",
+          lbl_asset_change: "Jährliche Wertänderung (Negativ=Rückgang %/Jahr)",
+          lbl_tax_mult: "Grundsteuer-Multiplikator (Wegfall Begünstigung)",
+          unit_times: "x",
+          btn_tax_1x: "Normal (1.0x)",
+          btn_tax_3x: "Allgemein (3x)",
+          btn_tax_6x: "Wohnen (6x)",
+          btn_calculate: "10J-Simulation Aktualisieren",
+          btn_save_prop: "Im Portfolio Speichern",
+          sec_results: "4. Kumulierte Kosten & 4-Szenarien-Vergleich (10 Jahre)",
+          concl_label: "💡 Entscheidungsübersicht (Familienberatung)",
+          concl_burn_lbl: "Laufender Kostenabfluss",
+          concl_hold10_lbl: "Ergebnis bei 10J Halten (①)",
+          concl_day_unit: "/Tag",
+          concl_month_unit: "/Monat",
+          concl_no_burn: "Jährliche Kosten sind 0 (kein Abfluss)",
+          concl_loss_prefix: "Geschätzter 10J-Nettoverlust: ",
+          concl_profit_prefix: "Geschätzter 10J-Nettogewinn: ",
+          concl_even: "10-Jahres-Ergebnis ist ausgeglichen (0)",
+          kpi_1y_cost: "Jahr-1 Unterhaltskosten",
+          kpi_5y_cost: "Kumulierter Abfluss (5 Jahre)",
+          kpi_5y_sub: "Reiner Kapitalabfluss ohne Ertrag",
+          kpi_10y_cost: "Kumulierter Abfluss (10 Jahre)",
+          kpi_10y_sub: "*Kumulierte Kosten in Szenario ①",
+          sc1_title: "① Status Quo Halten (Verkauf in Jahr 10)",
+          sc1_cash_lbl: "Kumulierte Unterhaltskosten (10 Jahre)",
+          sc1_net_lbl: "Nettovermögen Jahr 10 (Verkauf J10 − Kosten 10J)",
+          sc2_title: "② Sofort Verkaufen",
+          sc2_net_lbl: "Nettoerlös (Inkl. Rendite)",
+          sc2_diff_lbl: "10J-Vorteil vs. Halten",
+          sc3_title: "③ Abreißen & Grundstück Verkaufen",
+          sc3_net_lbl: "Netto-Grundstückserlös (Nach Abriss)",
+          sc3_diff_lbl: "10J-Vorteil vs. Halten",
+          sc3_tax_note: "*Hinweis: Durch Abriss können Steuervergünstigungen entfallen und die Grundsteuer steigen.",
+          sc4_title: "④ Sanieren & Vermieten (Verkauf in J10)",
+          sc4_net_lbl: "Nettoergebnis Jahr 10 (Nettomiete + Verkauf J10 − Sanierung)",
+          sc4_be_lbl: "Amortisation Sanierung (Break-Even)",
+          leg_sc1: "① Halten",
+          leg_sc2: "② Sofortverkauf",
+          leg_sc3: "③ Abriss & Verkauf",
+          leg_sc4: "④ Sanierung & Miete",
+          acc_yearly_title: "📅 Jährliche Cashflow-Tabelle (Jahr 0 bis 10)",
+          btn_export_yearly_csv: "Jahres-CSV Export",
+          th_year: "Jahr",
+          btn_copy_summary: "Zusammenfassung Kopieren (Familie / Team)",
+          btn_print: "A4-Bericht Drucken / PDF",
+          btn_export_csv: "CSV Herunterladen",
+          disc_title: "[Haftungsausschluss / Disclaimer]",
+          disc_body: "Alle Berechnungen (inkl. Inflation, Rendite, Wertänderung und Steuermultiplikator) sind unverbindliche Schätzungen auf Basis Ihrer Eingaben.",
+          port_title: "🏢 Gespeichertes Immobilien-Portfolio",
+          port_count_lbl: "Erfasste Objekte",
+          port_annual_lbl: "Gesamte Jährliche Kosten",
+          port_10y_lbl: "Gesamte 10J-Ausgaben",
+          th_prop_name: "Objekt",
+          th_annual_cost: "Kosten/Jahr",
+          th_10y_outflow: "10J-Abfluss",
+          th_best_exit: "Beste Option",
+          th_best_net: "10J-Netto Est.",
+          th_actions: "Aktionen",
+          log_title: "📝 Objekt-Kontroll- & Ausgabenprotokoll",
+          btn_backup_json: "💾 JSON-Backup",
+          btn_restore_json: "📂 JSON-Wiederherstellung",
+          budget_title: "Erfasste Ausgaben dieses Jahr / Jahresbudget (Tab 1)",
+          lbl_log_prop: "Objekt",
+          lbl_log_date: "Datum",
+          lbl_log_cat: "Tätigkeit / Ausgabe",
+          ph_log_cat: "z. B. Rasenmähen, Dachkontrolle, Grundsteuer",
+          tag_water: "Wasser & Lüften",
+          tag_mow: "Rasen & Schnitt",
+          tag_mail: "Post abholen",
+          tag_repair: "Dach & Reparatur",
+          lbl_log_amt: "Betrag (0 möglich)",
+          btn_add_log: "Eintrag Speichern",
+          th_date: "Datum",
+          th_log_cat: "Beschreibung",
+          th_log_amt: "Betrag",
+          faq_section_title: "📖 Anleitung, Logik & Häufige Fragen (FAQ)",
+          seo_h2: "10-Jahres-Leerstandskosten richtig berechnen",
+          seo_p1: "Vergleichen Sie Halten, Sofortverkauf, Abriss und Vermietung übersichtlich an einem Ort.",
+          faq_q1: "Q1. Wie werden die 4 Szenarien berechnet?",
+          faq_a1: "Alle Szenarien zeigen das geschätzte Nettoergebnis nach 10 Jahren basierend auf Ihren Eingaben.",
+          faq_q2: "Q2. Steigt die Grundsteuer nach einem Abriss?",
+          faq_a2: "In vielen Fällen ja. Nutzen Sie die Tasten 1x/3x/6x zur Simulation.",
+          faq_q3: "Q3. Sind meine Daten sicher?",
+          faq_a3: "Alle Daten bleiben lokal im Browser (LocalStorage). Nutzen Sie JSON-Backup beim Gerätewechsel.",
+          link_privacy: "Datenschutzerklärung",
+          link_terms: "Nutzungsbedingungen & Haftungsausschluss",
+          footer_note: "*100% kostenlos & offlinefähig. Alle Daten bleiben lokal in Ihrem Browser gespeichert.",
+          terms_title: "Nutzungsbedingungen & Rechtlicher Hinweis",
+          terms_p1: "1. Rechenhilfe ohne feste Steuersätze; alle Ergebnisse basieren auf Nutzereingaben.",
+          terms_p2: "2. v2-Optionen sind freiwillige Annahmen ohne Gewähr.",
+          terms_p3: "3. Keine Haftung für finanzielle Entscheidungen.",
+          terms_p4: "4. Alle Daten werden nur im LocalStorage gespeichert.",
+          btn_close: "Schließen",
+          msg_copied: "In Zwischenablage kopiert!",
+          msg_saved: "Im Portfolio gespeichert!",
+          msg_loaded: "Objekt geladen",
+          msg_deleted: "Gelöscht",
+          msg_reset: "Werte zurückgesetzt",
+          msg_log_added: "Protokolleintrag gespeichert",
+          msg_backup_ok: "JSON-Backup gespeichert",
+          msg_restore_ok: "Backup wiederhergestellt",
+          msg_restore_err: "Ungültiges JSON-Dateiformat",
+          btn_load: "Laden",
+          btn_del: "Löschen",
+          best_prefix: "Beste: ",
+          years_unit: " Jahre",
+          never_payback: "> 10 Jahre",
+          monthly_sub_prefix: "Monatlich ca.: ",
+          empty_list: "Noch keine Einträge gespeichert",
+          share_text: "Entdecke diesen kostenlosen 10-Jahres-Rechner für Leerstandskosten und Verkaufs-/Vermietungsstrategien!"
+        }
+      };
+
+      const STORAGE_KEYS = {
+        LANG: 'vp10y_lang_v2',
+        CURRENCY: 'vp10y_currency_v2',
+        PORTFOLIO: 'vp10y_portfolio_v1',
+        LOGS: 'vp10y_logs_v1'
+      };
+
+      let currentLang = 'ja';
+      let currentCurrency = '¥';
+      let lastCalcResult = null;
+
+      const $ = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const el = $('toastMsg');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function t(key) {
+        const dict = translations[currentLang] || translations.en;
+        return dict[key] || translations.en[key] || key;
+      }
+
+      function isDefaultSampleValue(val, dictKey) {
+        const trimmed = (val || '').trim();
+        if (!trimmed) return true;
+        return Object.keys(translations).some((code) => translations[code][dictKey] === trimmed);
+      }
+
+      function formatMoney(val) {
+        const num = Math.round(Number(val) || 0);
+        const sign = num < 0 ? '-' : '';
+        return sign + currentCurrency + Math.abs(num).toLocaleString();
+      }
+
+      function formatSignedMoney(val) {
+        const num = Math.round(Number(val) || 0);
+        const sign = num > 0 ? '+' : (num < 0 ? '-' : '');
+        return sign + currentCurrency + Math.abs(num).toLocaleString();
+      }
+
+      function detectBrowserLang() {
+        const nav = (navigator.language || navigator.userLanguage || 'en').toLowerCase();
+        if (nav.startsWith('ja')) return 'ja';
+        if (nav.startsWith('zh')) return 'zh';
+        if (nav.startsWith('ko')) return 'ko';
+        if (nav.startsWith('es')) return 'es';
+        if (nav.startsWith('pt')) return 'pt';
+        if (nav.startsWith('fr')) return 'fr';
+        if (nav.startsWith('de')) return 'de';
+        return 'en';
+      }
+
+      function syncSliderBoundsForCurrency(sym) {
+        const isHighDigit = (sym === '¥' || sym === '₩');
+        const setBounds = (id, max, step) => {
+          const el = $(id);
+          if (!el) return;
+          el.max = String(max);
+          el.step = String(step);
+        };
+        if (isHighDigit) {
+          setBounds('rangeCurrentValue', 50000000, 100000);
+          setBounds('rangeDemoCost', 10000000, 50000);
+          setBounds('rangeMonthlyRent', 500000, 5000);
+        } else {
+          setBounds('rangeCurrentValue', 1000000, 5000);
+          setBounds('rangeDemoCost', 100000, 500);
+          setBounds('rangeMonthlyRent', 10000, 50);
+        }
+        syncSlidersFromInputs();
+      }
+
+      function syncSlidersFromInputs() {
+        const pairs = [
+          ['currentValue', 'rangeCurrentValue'],
+          ['demoCost', 'rangeDemoCost'],
+          ['monthlyRent', 'rangeMonthlyRent'],
+          ['occupancyRate', 'rangeOccupancyRate']
+        ];
+        pairs.forEach(([numId, rngId]) => {
+          const numEl = $(numId);
+          const rngEl = $(rngId);
+          if (!numEl || !rngEl) return;
+          const v = Number(numEl.value) || 0;
+          rngEl.value = String(Math.min(Number(rngEl.max), Math.max(Number(rngEl.min), v)));
+        });
+      }
+
+      function updateLanguage(selectedMode) {
+        const resolved = (selectedMode === 'auto') ? detectBrowserLang() : selectedMode;
+        currentLang = translations[resolved] ? resolved : 'en';
+        document.documentElement.setAttribute('lang', currentLang);
+        document.documentElement.setAttribute('dir', 'ltr');
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (key) el.textContent = t(key);
+        });
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (key) el.setAttribute('placeholder', t(key));
+        });
+
+        if (isDefaultSampleValue($('propName').value, 'default_prop_name')) {
+          $('propName').value = t('default_prop_name');
+        }
+        if (isDefaultSampleValue($('logPropInput').value, 'default_prop_name')) {
+          $('logPropInput').value = t('default_prop_name');
+        }
+        if (isDefaultSampleValue($('custName1').value, 'default_cust_1')) {
+          $('custName1').value = t('default_cust_1');
+        }
+
+        recalculateAll();
+        renderPortfolio();
+        renderLogs();
+      }
+
+      function updateCurrencySymbols(sym) {
+        currentCurrency = sym;
+        document.querySelectorAll('.cur-sym').forEach((el) => { el.textContent = sym; });
+        syncSliderBoundsForCurrency(sym);
+        recalculateAll();
+        renderPortfolio();
+        renderLogs();
+      }
+
+      function getFormData() {
+        const num = (id) => Math.max(0, Number($(id).value) || 0);
+        const signed = (id) => Number($(id).value) || 0;
+        return {
+          propName: ($('propName').value || '').trim() || t('default_prop_name'),
+          currentValue: num('currentValue'),
+          value10Y: num('value10Y'),
+          taxAnnual: num('taxAnnual'),
+          insAnnual: num('insAnnual'),
+          mgmtAnnual: num('mgmtAnnual'),
+          repairAnnual: num('repairAnnual'),
+          custName1: $('custName1').value.trim(),
+          custVal1: num('custVal1'),
+          custName2: $('custName2').value.trim(),
+          custVal2: num('custVal2'),
+          custName3: $('custName3').value.trim(),
+          custVal3: num('custVal3'),
+          sellFeeRate: Math.min(100, num('sellFeeRate')),
+          demoCost: num('demoCost'),
+          landSellPrice: num('landSellPrice'),
+          renoCost: num('renoCost'),
+          monthlyRent: num('monthlyRent'),
+          occupancyRate: Math.min(100, num('occupancyRate')),
+          inflationRate: Math.min(50, num('inflationRate')),
+          oppYieldRate: Math.min(50, num('oppYieldRate')),
+          assetChangeRate: Math.max(-50, Math.min(50, signed('assetChangeRate'))),
+          taxMultiplier: Math.max(0.1, Number($('taxMultiplier').value) || 1)
+        };
+      }
+
+      function computeSimulation(d) {
+        const baseAnnualCost = (d.taxAnnual * d.taxMultiplier) + d.insAnnual + d.mgmtAnnual +
+          d.repairAnnual + d.custVal1 + d.custVal2 + d.custVal3;
+        const inf = d.inflationRate / 100;
+        const opp = d.oppYieldRate / 100;
+        const assetChg = d.assetChangeRate / 100;
+        const feeRatio = d.sellFeeRate / 100;
+
+        // Effective Year-10 sale value (use explicit annual rate if non-zero, else user's value10Y)
+        const finalSalePrice = (d.assetChangeRate !== 0)
+          ? d.currentValue * Math.pow(1 + assetChg, 10)
+          : d.value10Y;
+        const netSale10Y = finalSalePrice * (1 - feeRatio);
+
+        // Immediate net proceeds
+        const immediateSellNet = d.currentValue * (1 - feeRatio);
+        const sc3Net = (d.landSellPrice * (1 - feeRatio)) - d.demoCost;
+
+        const effectiveAnnualRent = d.monthlyRent * 12 * (d.occupancyRate / 100);
+
+        const series1 = [];
+        const series2 = [];
+        const series3 = [];
+        const series4 = [];
+
+        let cumMaint = 0;
+        let cost5Y = 0;
+        let cumRentNet = 0;
+        let paybackYears = null;
+
+        for (let y = 0; y <= 10; y++) {
+          if (y > 0) {
+            const yrCost = baseAnnualCost * Math.pow(1 + inf, y - 1);
+            cumMaint += yrCost;
+            if (y === 5) cost5Y = cumMaint;
+            const yrRentCF = effectiveAnnualRent - yrCost;
+            cumRentNet += yrRentCF;
+            if (paybackYears === null && d.renoCost > 0 && cumRentNet >= d.renoCost) {
+              const prev = cumRentNet - yrRentCF;
+              paybackYears = yrRentCF > 0 ? (y - 1) + ((d.renoCost - prev) / yrRentCF) : y;
+            }
+          }
+
+          let v1 = -cumMaint;
+          if (y === 10) v1 += netSale10Y;
+          series1.push(v1);
+
+          const v2 = immediateSellNet * Math.pow(1 + opp, y);
+          series2.push(v2);
+
+          const v3 = sc3Net * Math.pow(1 + (sc3Net > 0 ? opp : 0), y);
+          series3.push(v3);
+
+          let v4 = -d.renoCost + cumRentNet;
+          if (y === 10) v4 += netSale10Y;
+          series4.push(v4);
+        }
+
+        const cost10Y = cumMaint;
+        const sc1Net = series1[10];
+        const sc2Net = series2[10];
+        const sc2Diff = sc2Net - sc1Net;
+        const sc3NetFinal = series3[10];
+        const sc3Diff = sc3NetFinal - sc1Net;
+        const sc4Net = series4[10];
+
+        if (d.renoCost === 0) paybackYears = 0;
+
+        const scenarios = [
+          { id: 1, key: 'sc1_title', net: sc1Net },
+          { id: 2, key: 'sc2_title', net: sc2Net },
+          { id: 3, key: 'sc3_title', net: sc3NetFinal },
+          { id: 4, key: 'sc4_title', net: sc4Net }
+        ];
+        const best = scenarios.reduce((a, b) => (b.net > a.net ? b : a), scenarios[0]);
+
+        return {
+          data: d,
+          annualCost: baseAnnualCost,
+          cost5Y,
+          cost10Y,
+          sc1Net,
+          sc2Net,
+          sc2Diff,
+          sc3Net: sc3NetFinal,
+          sc3Diff,
+          sc4Net,
+          paybackYears,
+          best,
+          series: { series1, series2, series3, series4 }
+        };
+      }
+
+      function renderYearlyTable(series) {
+        const tbody = $('yearlyTableBody');
+        let rows = '';
+        for (let y = 0; y <= 10; y++) {
+          rows += `<tr>
+            <td><strong>Y${y}</strong></td>
+            <td class="num ${series.series1[y] >= 0 ? 'pos' : 'neg'}">${formatSignedMoney(series.series1[y])}</td>
+            <td class="num ${series.series2[y] >= 0 ? 'pos' : 'neg'}">${formatSignedMoney(series.series2[y])}</td>
+            <td class="num ${series.series3[y] >= 0 ? 'pos' : 'neg'}">${formatSignedMoney(series.series3[y])}</td>
+            <td class="num ${series.series4[y] >= 0 ? 'pos' : 'neg'}">${formatSignedMoney(series.series4[y])}</td>
+          </tr>`;
+        }
+        tbody.innerHTML = rows;
+      }
+
+      function renderSvgChart(series) {
+        const svg = $('trajectorySvg');
+        const W = 720, H = 260;
+        const padL = 68, padR = 24, padT = 20, padB = 34;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const allVals = [0, ...series.series1, ...series.series2, ...series.series3, ...series.series4];
+        let minV = Math.min(...allVals);
+        let maxV = Math.max(...allVals);
+        if (minV === maxV) { minV -= 1000; maxV += 1000; }
+        const span = maxV - minV;
+        minV -= span * 0.08;
+        maxV += span * 0.08;
+
+        const xPos = (yr) => padL + (yr / 10) * plotW;
+        const yPos = (val) => padT + ((maxV - val) / (maxV - minV)) * plotH;
+
+        let html = '';
+        for (let i = 0; i <= 4; i++) {
+          const val = minV + ((maxV - minV) * (i / 4));
+          const y = yPos(val);
+          html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>`;
+          html += `<text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="10" fill="#64748b">${formatShortAxis(val)}</text>`;
+        }
+        const yZero = yPos(0);
+        if (yZero >= padT && yZero <= H - padB) {
+          html += `<line x1="${padL}" y1="${yZero.toFixed(1)}" x2="${W - padR}" y2="${yZero.toFixed(1)}" stroke="#475569" stroke-width="1.5" stroke-dasharray="4,3"/>`;
+        }
+        for (let yr = 0; yr <= 10; yr++) {
+          const x = xPos(yr);
+          html += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${H - padB}" stroke="#f1f5f9" stroke-width="1"/>`;
+          html += `<text x="${x.toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#475569">Y${yr}</text>`;
+        }
+        const drawLine = (arr, color) => {
+          const pts = arr.map((v, idx) => `${xPos(idx).toFixed(1)},${yPos(v).toFixed(1)}`).join(' ');
+          let out = `<polyline fill="none" stroke="${color}" stroke-width="2.6" stroke-linejoin="round" points="${pts}"/>`;
+          arr.forEach((v, idx) => {
+            if (idx === 0 || idx === 5 || idx === 10) {
+              out += `<circle cx="${xPos(idx).toFixed(1)}" cy="${yPos(v).toFixed(1)}" r="3.6" fill="${color}"/>`;
+            }
+          });
+          return out;
+        };
+        html += drawLine(series.series1, '#dc2626');
+        html += drawLine(series.series2, '#2563eb');
+        html += drawLine(series.series3, '#d97706');
+        html += drawLine(series.series4, '#059669');
+        svg.innerHTML = html;
+      }
+
+      function formatShortAxis(val) {
+        const abs = Math.abs(val);
+        const sign = val < 0 ? '-' : '';
+        if (abs >= 100000000) return sign + currentCurrency + (abs / 100000000).toFixed(1) + '億';
+        if (abs >= 1000000) return sign + currentCurrency + (abs / 1000000).toFixed(1) + 'M';
+        if (abs >= 10000 && currentCurrency === '¥') return sign + currentCurrency + Math.round(abs / 10000) + '万';
+        if (abs >= 1000) return sign + currentCurrency + Math.round(abs / 1000) + 'k';
+        return sign + currentCurrency + Math.round(abs);
+      }
+
+      function updateBudgetProgressBar() {
+        const annualBudget = lastCalcResult ? lastCalcResult.annualCost : 0;
+        const currentYear = String(new Date().getFullYear());
+        const logs = loadLogsList();
+        const yearSpent = logs.reduce((acc, item) => {
+          return (item.date && item.date.startsWith(currentYear)) ? acc + (Number(item.amt) || 0) : acc;
+        }, 0);
+        const fill = $('budgetProgressFill');
+        const txt = $('budgetSummaryText');
+        if (annualBudget <= 0) {
+          txt.textContent = `${formatMoney(yearSpent)} / ${formatMoney(0)} (—)`;
+          fill.style.width = '0%';
+          fill.className = 'progress-fill';
+          return;
+        }
+        const pct = Math.min(100, (yearSpent / annualBudget) * 100);
+        const rawPct = Math.round((yearSpent / annualBudget) * 100);
+        txt.textContent = `${formatMoney(yearSpent)} / ${formatMoney(annualBudget)} (${rawPct}%)`;
+        fill.style.width = pct + '%';
+        fill.className = 'progress-fill' + (rawPct > 100 ? ' over' : (rawPct >= 80 ? ' warn' : ''));
+      }
+
+      function recalculateAll() {
+        const d = getFormData();
+        const r = computeSimulation(d);
+        lastCalcResult = r;
+
+        // Conclusion Card with Zero/Profit Branching Guards
+        $('conclHeadline').textContent = `${t('best_prefix')}${t(r.best.key)} (${formatSignedMoney(r.best.net)})`;
+        if (r.annualCost <= 0) {
+          $('conclFlowVal').textContent = t('concl_no_burn');
+          $('conclFlowVal').className = 'concl-pill-val pos';
+        } else {
+          const perDay = r.annualCost / 365;
+          const perMonth = r.annualCost / 12;
+          $('conclFlowVal').textContent = `${formatMoney(perDay)}${t('concl_day_unit')} / ${formatMoney(perMonth)}${t('concl_month_unit')}`;
+          $('conclFlowVal').className = 'concl-pill-val neg';
+        }
+        if (r.sc1Net > 0) {
+          $('conclHold10Val').textContent = t('concl_profit_prefix') + formatSignedMoney(r.sc1Net);
+          $('conclHold10Val').className = 'concl-pill-val pos';
+        } else if (r.sc1Net < 0) {
+          $('conclHold10Val').textContent = t('concl_loss_prefix') + formatSignedMoney(r.sc1Net);
+          $('conclHold10Val').className = 'concl-pill-val neg';
+        } else {
+          $('conclHold10Val').textContent = t('concl_even');
+          $('conclHold10Val').className = 'concl-pill-val';
+        }
+
+        // KPIs
+        $('resCost1Y').textContent = formatMoney(r.annualCost);
+        $('resMonthlyBurn').textContent = t('monthly_sub_prefix') + formatMoney(r.annualCost / 12);
+        $('resCost5Y').textContent = formatMoney(-r.cost5Y);
+        $('resCost10Y').textContent = formatMoney(-r.cost10Y);
+
+        // Scenarios
+        $('sc1Outflow').textContent = formatMoney(-r.cost10Y);
+        $('sc1Net').textContent = formatSignedMoney(r.sc1Net);
+        $('sc1Net').className = 'sc-metric-val ' + (r.sc1Net >= 0 ? 'pos' : 'neg');
+
+        $('sc2Net').textContent = formatSignedMoney(r.sc2Net);
+        $('sc2Net').className = 'sc-metric-val ' + (r.sc2Net >= 0 ? 'pos' : 'neg');
+        $('sc2Diff').textContent = formatSignedMoney(r.sc2Diff);
+        $('sc2Diff').className = 'sc-metric-val ' + (r.sc2Diff >= 0 ? 'pos' : 'neg');
+
+        $('sc3Net').textContent = formatSignedMoney(r.sc3Net);
+        $('sc3Net').className = 'sc-metric-val ' + (r.sc3Net >= 0 ? 'pos' : 'neg');
+        $('sc3Diff').textContent = formatSignedMoney(r.sc3Diff);
+        $('sc3Diff').className = 'sc-metric-val ' + (r.sc3Diff >= 0 ? 'pos' : 'neg');
+
+        $('sc4Net').textContent = formatSignedMoney(r.sc4Net);
+        $('sc4Net').className = 'sc-metric-val ' + (r.sc4Net >= 0 ? 'pos' : 'neg');
+        if (r.paybackYears === null || r.paybackYears > 10) {
+          $('sc4Payback').textContent = t('never_payback');
+          $('sc4Payback').className = 'sc-metric-val neg';
+        } else {
+          $('sc4Payback').textContent = r.paybackYears.toFixed(1) + t('years_unit');
+          $('sc4Payback').className = 'sc-metric-val pos';
+        }
+
+        [1, 2, 3, 4].forEach((n) => $('cardSc' + n).classList.toggle('winner', r.best.id === n));
+        $('bestScenarioBadge').textContent = t('best_prefix') + t(r.best.key);
+        $('printMetaInfo').textContent = `${d.propName} | ${new Date().toLocaleDateString()} | ${t('best_prefix')}${t(r.best.key)}`;
+
+        renderSvgChart(r.series);
+        renderYearlyTable(r.series);
+        updateBudgetProgressBar();
+      }
+
+      function applyPreset(type) {
+        if (type === 'jp') {
+          updateCurrencySymbols('¥');
+          $('currencySelect').value = '¥';
+          $('propName').value = t('preset_jp_house');
+          $('currentValue').value = 8000000;
+          $('value10Y').value = 4500000;
+          $('taxAnnual').value = 120000;
+          $('insAnnual').value = 45000;
+          $('mgmtAnnual').value = 150000;
+          $('repairAnnual').value = 80000;
+          $('custName1').value = t('default_cust_1');
+          $('custVal1').value = 24000;
+          $('custName2').value = ''; $('custVal2').value = 0;
+          $('custName3').value = ''; $('custVal3').value = 0;
+          $('sellFeeRate').value = 4;
+          $('demoCost').value = 1800000;
+          $('landSellPrice').value = 7500000;
+          $('renoCost').value = 2500000;
+          $('monthlyRent').value = 75000;
+          $('occupancyRate').value = 85;
+        } else if (type === 'warehouse') {
+          updateCurrencySymbols('¥');
+          $('currencySelect').value = '¥';
+          $('propName').value = t('preset_warehouse');
+          $('currentValue').value = 22000000;
+          $('value10Y').value = 15000000;
+          $('taxAnnual').value = 380000;
+          $('insAnnual').value = 110000;
+          $('mgmtAnnual').value = 240000;
+          $('repairAnnual').value = 180000;
+          $('custName1').value = t('default_cust_1');
+          $('custVal1').value = 96000;
+          $('custName2').value = ''; $('custVal2').value = 0;
+          $('custName3').value = ''; $('custVal3').value = 0;
+          $('sellFeeRate').value = 3.5;
+          $('demoCost').value = 4200000;
+          $('landSellPrice').value = 21000000;
+          $('renoCost').value = 5000000;
+          $('monthlyRent').value = 180000;
+          $('occupancyRate').value = 80;
+        } else if (type === 'western') {
+          updateCurrencySymbols('$');
+          $('currencySelect').value = '$';
+          $('propName').value = t('preset_western_house');
+          $('currentValue').value = 240000;
+          $('value10Y').value = 210000;
+          $('taxAnnual').value = 4200;
+          $('insAnnual').value = 2400;
+          $('mgmtAnnual').value = 3000;
+          $('repairAnnual').value = 1800;
+          $('custName1').value = t('default_cust_1');
+          $('custVal1').value = 1200;
+          $('custName2').value = ''; $('custVal2').value = 0;
+          $('custName3').value = ''; $('custVal3').value = 0;
+          $('sellFeeRate').value = 6;
+          $('demoCost').value = 22000;
+          $('landSellPrice').value = 130000;
+          $('renoCost').value = 35000;
+          $('monthlyRent').value = 1950;
+          $('occupancyRate').value = 88;
+        }
+        $('inflationRate').value = 0;
+        $('oppYieldRate').value = 0;
+        $('assetChangeRate').value = 0;
+        $('taxMultiplier').value = 1;
+        document.querySelectorAll('[data-tax-mult]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tax-mult') === '1'));
+        $('logPropInput').value = $('propName').value;
+        syncSlidersFromInputs();
+        recalculateAll();
+      }
+
+      // Portfolio CRUD
+      function loadPortfolioList() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.PORTFOLIO) || '[]'); } catch (e) { return []; }
+      }
+      function savePortfolioList(list) {
+        localStorage.setItem(STORAGE_KEYS.PORTFOLIO, JSON.stringify(list));
+      }
+      function addCurrentToPortfolio() {
+        if (!lastCalcResult) recalculateAll();
+        const list = loadPortfolioList();
+        list.unshift({
+          id: Date.now(),
+          currency: currentCurrency,
+          form: lastCalcResult.data,
+          annualCost: lastCalcResult.annualCost,
+          cost10Y: lastCalcResult.cost10Y,
+          bestKey: lastCalcResult.best.key,
+          bestNet: lastCalcResult.best.net
+        });
+        savePortfolioList(list);
+        renderPortfolio();
+        showToast(t('msg_saved'));
+      }
+      function renderPortfolio() {
+        const list = loadPortfolioList();
+        const tbody = $('portfolioTableBody');
+        $('portTotalCount').textContent = String(list.length);
+        let sumAnnual = 0, sum10Y = 0;
+        list.forEach((p) => { sumAnnual += Number(p.annualCost) || 0; sum10Y += Number(p.cost10Y) || 0; });
+        $('portTotalAnnual').textContent = formatMoney(sumAnnual);
+        $('portTotal10Y').textContent = formatMoney(sum10Y);
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;">${t('empty_list')}</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = list.map((p) => {
+          const cur = p.currency || currentCurrency;
+          const fmt = (n) => (n < 0 ? '-' : '') + cur + Math.abs(Math.round(n)).toLocaleString();
+          return `<tr>
+            <td><strong>${escapeHtml(p.form.propName)}</strong></td>
+            <td class="num">${fmt(p.annualCost)}</td>
+            <td class="num neg">${fmt(p.cost10Y)}</td>
+            <td>${escapeHtml(t(p.bestKey))}</td>
+            <td class="num ${p.bestNet >= 0 ? 'pos' : 'neg'}"><strong>${fmt(p.bestNet)}</strong></td>
+            <td style="white-space:nowrap;">
+              <button type="button" class="btn btn-outline btn-sm" data-load-id="${p.id}">${t('btn_load')}</button>
+              <button type="button" class="btn btn-danger btn-sm" data-del-id="${p.id}">${t('btn_del')}</button>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+
+      // Logs CRUD
+      function loadLogsList() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || '[]'); } catch (e) { return []; }
+      }
+      function saveLogsList(list) {
+        localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(list));
+      }
+      function addLogEntry() {
+        const prop = ($('logPropInput').value || '').trim() || $('propName').value.trim() || t('default_prop_name');
+        const date = $('logDate').value || new Date().toISOString().slice(0, 10);
+        const cat = ($('logCategory').value || '').trim() || t('default_log_cat');
+        const amt = Math.max(0, Number($('logAmount').value) || 0);
+        const list = loadLogsList();
+        list.unshift({ id: Date.now(), prop, date, cat, amt, currency: currentCurrency });
+        saveLogsList(list);
+        $('logCategory').value = '';
+        $('logAmount').value = '0';
+        renderLogs();
+        updateBudgetProgressBar();
+        showToast(t('msg_log_added'));
+      }
+      function renderLogs() {
+        const list = loadLogsList();
+        const tbody = $('logsTableBody');
+        if (list.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#64748b;">${t('empty_list')}</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = list.map((item) => {
+          const cur = item.currency || currentCurrency;
+          return `<tr>
+            <td>${escapeHtml(item.date)}</td>
+            <td>${escapeHtml(item.prop)}</td>
+            <td>${escapeHtml(item.cat)}</td>
+            <td class="num">${cur}${Math.round(item.amt).toLocaleString()}</td>
+            <td><button type="button" class="btn btn-danger btn-sm" data-del-log="${item.id}">${t('btn_del')}</button></td>
+          </tr>`;
+        }).join('');
+      }
+
+      // JSON Backup & Restore (with date stamp)
+      function exportJsonBackup() {
+        const d = new Date();
+        const stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
+        const payload = {
+          app: 'vacant-property-10y-v2',
+          exportedAt: d.toISOString(),
+          currency: currentCurrency,
+          portfolio: loadPortfolioList(),
+          logs: loadLogsList()
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `vacant_property_backup_${stamp}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(t('msg_backup_ok'));
+      }
+
+      function importJsonBackup(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            if (!parsed || !Array.isArray(parsed.portfolio) || !Array.isArray(parsed.logs)) {
+              throw new Error('Invalid structure');
+            }
+            savePortfolioList(parsed.portfolio);
+            saveLogsList(parsed.logs);
+            renderPortfolio();
+            renderLogs();
+            updateBudgetProgressBar();
+            showToast(t('msg_restore_ok'));
+          } catch (err) {
+            showToast(t('msg_restore_err'));
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      function copyTextToClipboard(text, onDone) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(onDone).catch(() => fallbackCopy(text, onDone));
+        } else {
+          fallbackCopy(text, onDone);
+        }
+      }
+      function fallbackCopy(text, onDone) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        if (onDone) onDone();
+      }
+
+      function copySummaryReport() {
+        if (!lastCalcResult) recalculateAll();
+        const r = lastCalcResult;
+        const lines = [
+          `【${t('app_title')}】`,
+          `${t('lbl_prop_name')}: ${r.data.propName}`,
+          `・${t('kpi_1y_cost')}: ${formatMoney(r.annualCost)}`,
+          `・${t('kpi_5y_cost')}: ${formatMoney(-r.cost5Y)}`,
+          `・${t('kpi_10y_cost')}: ${formatMoney(-r.cost10Y)}`,
+          `---`,
+          `・${t('sc1_title')}: ${formatSignedMoney(r.sc1Net)}`,
+          `・${t('sc2_title')}: ${formatSignedMoney(r.sc2Net)}`,
+          `・${t('sc3_title')}: ${formatSignedMoney(r.sc3Net)}`,
+          `・${t('sc4_title')}: ${formatSignedMoney(r.sc4Net)}`,
+          `=> ${t('best_prefix')}${t(r.best.key)}`
+        ].join('\n');
+        copyTextToClipboard(lines, () => showToast(t('msg_copied')));
+      }
+
+      function downloadCsv(filename, rows) {
+        const bom = '\uFEFF';
+        const csv = bom + rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function exportCurrentCsv() {
+        if (!lastCalcResult) recalculateAll();
+        const r = lastCalcResult;
+        downloadCsv('vacant-property-10y-report.csv', [
+          ['Property', r.data.propName],
+          ['Currency', currentCurrency],
+          ['Year-1 Holding Cost', Math.round(r.annualCost)],
+          ['5Y Cumulative Outflow', Math.round(-r.cost5Y)],
+          ['10Y Cumulative Outflow', Math.round(-r.cost10Y)],
+          ['Scenario 1 Hold 10Y Net', Math.round(r.sc1Net)],
+          ['Scenario 2 Sell Now Net', Math.round(r.sc2Net)],
+          ['Scenario 3 Demolish & Sell Net', Math.round(r.sc3Net)],
+          ['Scenario 4 Rehab & Rent 10Y Net', Math.round(r.sc4Net)],
+          ['Best Strategy', t(r.best.key)]
+        ]);
+      }
+
+      function exportYearlyCsv() {
+        if (!lastCalcResult) recalculateAll();
+        const s = lastCalcResult.series;
+        const rows = [['Year', 'Hold As-Is', 'Sell Now', 'Demolish & Sell', 'Rehab & Rent']];
+        for (let y = 0; y <= 10; y++) {
+          rows.push([`Y${y}`, Math.round(s.series1[y]), Math.round(s.series2[y]), Math.round(s.series3[y]), Math.round(s.series4[y])]);
+        }
+        downloadCsv('vacant-property-yearly-cashflow.csv', rows);
+      }
+
+      function exportPortfolioCsv() {
+        const rows = [['Property', 'Currency', 'Annual Cost', '10Y Outflow', 'Best Strategy', '10Y Net Est.']];
+        loadPortfolioList().forEach((p) => {
+          rows.push([p.form.propName, p.currency, Math.round(p.annualCost), Math.round(p.cost10Y), t(p.bestKey), Math.round(p.bestNet)]);
+        });
+        downloadCsv('vacant-property-portfolio.csv', rows);
+      }
+
+      function exportLogsCsv() {
+        const rows = [['Date', 'Property', 'Category', 'Currency', 'Amount']];
+        loadLogsList().forEach((item) => {
+          rows.push([item.date, item.prop, item.cat, item.currency, Math.round(item.amt)]);
+        });
+        downloadCsv('vacant-property-logs.csv', rows);
+      }
+
+      function shareApp(includeResult) {
+        const shareUrl = window.location.href.split('#')[0];
+        let text = t('share_text');
+        if (includeResult && lastCalcResult) {
+          text += `\n${lastCalcResult.data.propName}: ${t('best_prefix')}${t(lastCalcResult.best.key)} (${formatSignedMoney(lastCalcResult.best.net)})`;
+        }
+        if (navigator.share) {
+          navigator.share({ title: t('app_title'), text, url: shareUrl }).catch(() => {});
+        } else {
+          copyTextToClipboard(`${text}\n${shareUrl}`, () => showToast(t('msg_copied')));
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        $('logDate').value = new Date().toISOString().slice(0, 10);
+        const savedLang = localStorage.getItem(STORAGE_KEYS.LANG) || 'auto';
+        $('langSelect').value = savedLang;
+        const savedCur = localStorage.getItem(STORAGE_KEYS.CURRENCY) || '¥';
+        $('currencySelect').value = savedCur;
+        currentCurrency = savedCur;
+        document.querySelectorAll('.cur-sym').forEach((el) => { el.textContent = savedCur; });
+        syncSliderBoundsForCurrency(savedCur);
+        updateLanguage(savedLang);
+
+        $('langSelect').addEventListener('change', (e) => {
+          localStorage.setItem(STORAGE_KEYS.LANG, e.target.value);
+          updateLanguage(e.target.value);
+        });
+        $('currencySelect').addEventListener('change', (e) => {
+          localStorage.setItem(STORAGE_KEYS.CURRENCY, e.target.value);
+          updateCurrencySymbols(e.target.value);
+        });
+
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+            document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+            btn.classList.add('active');
+            const target = $(btn.getAttribute('data-tab'));
+            if (target) target.classList.add('active');
+          });
+        });
+
+        // Help Tooltips
+        document.querySelectorAll('.help-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tip = $(btn.getAttribute('data-tip'));
+            if (tip) tip.classList.toggle('open');
+          });
+        });
+
+        // Range sliders <-> number inputs sync
+        [
+          ['currentValue', 'rangeCurrentValue'],
+          ['demoCost', 'rangeDemoCost'],
+          ['monthlyRent', 'rangeMonthlyRent'],
+          ['occupancyRate', 'rangeOccupancyRate']
+        ].forEach(([numId, rngId]) => {
+          $(rngId).addEventListener('input', (e) => {
+            $(numId).value = e.target.value;
+            recalculateAll();
+          });
+          $(numId).addEventListener('input', () => {
+            syncSlidersFromInputs();
+            recalculateAll();
+          });
+        });
+
+        // Tax multiplier quick buttons
+        document.querySelectorAll('[data-tax-mult]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const mult = btn.getAttribute('data-tax-mult');
+            $('taxMultiplier').value = mult;
+            document.querySelectorAll('[data-tax-mult]').forEach((b) => b.classList.toggle('active', b === btn));
+            recalculateAll();
+          });
+        });
+        $('taxMultiplier').addEventListener('input', () => {
+          const val = String(Number($('taxMultiplier').value));
+          document.querySelectorAll('[data-tax-mult]').forEach((b) => b.classList.toggle('active', b.getAttribute('data-tax-mult') === val));
+        });
+
+        // Quick log tags
+        document.querySelectorAll('[data-log-tag]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            $('logCategory').value = t(btn.getAttribute('data-log-tag'));
+            $('logCategory').focus();
+          });
+        });
+
+        // Live recalculation
+        document.querySelectorAll('#inputSection input[type="number"], #inputSection input[type="text"]').forEach((inp) => {
+          inp.addEventListener('input', recalculateAll);
+        });
+
+        $('btnRecalc').addEventListener('click', recalculateAll);
+        $('btnSavePortfolio').addEventListener('click', addCurrentToPortfolio);
+        $('btnResetInputs').addEventListener('click', () => {
+          applyPreset('jp');
+          showToast(t('msg_reset'));
+        });
+
+        $('presetJpHouse').addEventListener('click', () => applyPreset('jp'));
+        $('presetWarehouse').addEventListener('click', () => applyPreset('warehouse'));
+        $('presetWesternHouse').addEventListener('click', () => applyPreset('western'));
+
+        $('btnCopySummary').addEventListener('click', copySummaryReport);
+        $('btnPrintReport').addEventListener('click', () => { recalculateAll(); window.print(); });
+        $('btnExportCsv').addEventListener('click', exportCurrentCsv);
+        $('btnExportYearlyCsv').addEventListener('click', exportYearlyCsv);
+        $('btnExportPortfolioCsv').addEventListener('click', exportPortfolioCsv);
+        $('btnExportLogsCsv').addEventListener('click', exportLogsCsv);
+
+        $('btnExportJson').addEventListener('click', exportJsonBackup);
+        $('importJsonInput').addEventListener('change', (e) => {
+          importJsonBackup(e.target.files[0]);
+          e.target.value = '';
+        });
+
+        $('btnShareHeader').addEventListener('click', () => shareApp(false));
+        $('btnShareResult').addEventListener('click', () => shareApp(true));
+        $('btnShareConclusion').addEventListener('click', () => shareApp(true));
+
+        // Portfolio delegation
+        $('portfolioTableBody').addEventListener('click', (e) => {
+          const loadId = e.target.getAttribute('data-load-id');
+          const delId = e.target.getAttribute('data-del-id');
+          if (loadId) {
+            const found = loadPortfolioList().find((item) => String(item.id) === loadId);
+            if (found && found.form) {
+              const f = found.form;
+              updateCurrencySymbols(found.currency || '¥');
+              $('currencySelect').value = found.currency || '¥';
+              $('propName').value = f.propName;
+              $('currentValue').value = f.currentValue;
+              $('value10Y').value = f.value10Y;
+              $('taxAnnual').value = f.taxAnnual;
+              $('insAnnual').value = f.insAnnual;
+              $('mgmtAnnual').value = f.mgmtAnnual;
+              $('repairAnnual').value = f.repairAnnual;
+              $('custName1').value = f.custName1 || ''; $('custVal1').value = f.custVal1 || 0;
+              $('custName2').value = f.custName2 || ''; $('custVal2').value = f.custVal2 || 0;
+              $('custName3').value = f.custName3 || ''; $('custVal3').value = f.custVal3 || 0;
+              $('sellFeeRate').value = f.sellFeeRate;
+              $('demoCost').value = f.demoCost;
+              $('landSellPrice').value = f.landSellPrice;
+              $('renoCost').value = f.renoCost;
+              $('monthlyRent').value = f.monthlyRent;
+              $('occupancyRate').value = f.occupancyRate;
+              $('inflationRate').value = f.inflationRate || 0;
+              $('oppYieldRate').value = f.oppYieldRate || 0;
+              $('assetChangeRate').value = f.assetChangeRate || 0;
+              $('taxMultiplier').value = f.taxMultiplier || 1;
+              $('logPropInput').value = f.propName;
+              syncSlidersFromInputs();
+              recalculateAll();
+              document.querySelector('[data-tab="tab-calc"]').click();
+              showToast(t('msg_loaded'));
+            }
+          } else if (delId) {
+            savePortfolioList(loadPortfolioList().filter((item) => String(item.id) !== delId));
+            renderPortfolio();
+            showToast(t('msg_deleted'));
+          }
+        });
+
+        $('btnAddLog').addEventListener('click', addLogEntry);
+        $('logsTableBody').addEventListener('click', (e) => {
+          const delLogId = e.target.getAttribute('data-del-log');
+          if (delLogId) {
+            saveLogsList(loadLogsList().filter((item) => String(item.id) !== delLogId));
+            renderLogs();
+            updateBudgetProgressBar();
+            showToast(t('msg_deleted'));
+          }
+        });
+
+        $('btnOpenTerms').addEventListener('click', () => $('termsModal').classList.add('open'));
+        $('btnCloseTerms').addEventListener('click', () => $('termsModal').classList.remove('open'));
+
+        window.addEventListener('resize', () => {
+          if (lastCalcResult) renderSvgChart(lastCalcResult.series);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
